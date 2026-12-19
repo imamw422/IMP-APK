@@ -216,56 +216,103 @@ let vCur=new Array(-90,-90,-90,-90,-90,-90);
 const NUS_SVC='6e400001-b5a3-f393-e0a9-e50e24dcca9e';
 const NUS_RX='6e400002-b5a3-f393-e0a9-e50e24dcca9e';
 const NUS_TX='6e400003-b5a3-f393-e0a9-e50e24dcca9e';
-let bleDev=null,rxChar=null,txChar=null,rxLine='',logoAck=null,isUploadingLogo=false;
-let capDevId=null;
-const enc=new TextEncoder(),dec=new TextDecoder();
-const isCapAndroid=()=>!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());
-
-// Konversi Uint8Array ke Hex String dengan spasi / tanpa spasi sesuai standar Capacitor BLE v6
-const toHex=u8=>Array.from(u8).map(b=>b.toString(16).padStart(2,'0')).join('');
-
-function resetBleUi(){
-  rxChar=null;capDevId=null;pend={};sending=0;rtaWant=false;AE.collect=false;
-  $('#bleBtn').classList.remove('on');$('#bleBtn').textContent='CONNECT';
-  $('#bleBadge').classList.remove('on');$('#bleBadge').textContent='OFFLINE';
-  $('#bleStat').textContent='Tidak ketemu';$('#bleStat').style.color='#8b93a1';
-}
-
-function processIncomingBytes(val){
-  if(!val)return;
-  if(typeof val==='string'){
-    const clean=val.replace(/[^0-9a-fA-F]/g,'');
-    if(clean.length>=2){
-      const bytes=new Uint8Array(clean.match(/.{1,2}/g).map(h=>parseInt(h,16)));
-      rxLine+=dec.decode(bytes);
+  // === JEMBATAN BLUETOOTH KHUSUS ANDROID APK (JANGAN UBAH KODE ASLI DI BAWAHNYA) ===
+if (!navigator.bluetooth && window.Capacitor && window.Capacitor.isNativePlatform()) {
+  const { BluetoothLe } = window.Capacitor.Plugins;
+  navigator.bluetooth = {
+    requestDevice: async (options) => {
+      await BluetoothLe.initialize({ androidNeverForLocation: false });
+      try { const st = await BluetoothLe.isEnabled(); if (!st.value) await BluetoothLe.enable(); } catch (e) {}
+      const svc = options.filters[0].services[0];
+      const dev = await BluetoothLe.requestDevice({ services: [svc] });
+      const listeners = {};
+      return {
+        id: dev.deviceId,
+        name: dev.name,
+        addEventListener: (ev, cb) => { listeners[ev] = cb; },
+        gatt: {
+          connected: false,
+          disconnect: async function() {
+            await BluetoothLe.disconnect({ deviceId: dev.deviceId });
+            this.connected = false;
+            if (listeners['gattserverdisconnected']) listeners['gattserverdisconnected']();
+          },
+          connect: async function() {
+            await BluetoothLe.connect({
+              deviceId: dev.deviceId,
+              onDisconnect: () => {
+                this.connected = false;
+                if (listeners['gattserverdisconnected']) listeners['gattserverdisconnected']();
+              }
+            });
+            this.connected = true;
+            try { await BluetoothLe.requestMtu({ deviceId: dev.deviceId, mtu: 247 }); } catch (e) {}
+            return {
+              getPrimaryService: async (serviceUuid) => ({
+                getCharacteristic: async (charUuid) => {
+                  const charListeners = [];
+                  return {
+                    writeValueWithoutResponse: async (u8) => {
+                      for (let i = 0; i < u8.length; i += 20) {
+                        const chunk = u8.slice(i, i + 20);
+                        await BluetoothLe.writeWithoutResponse({
+                          deviceId: dev.deviceId, service: serviceUuid, characteristic: charUuid,
+                          value: new DataView(chunk.buffer)
+                        });
+                      }
+                    },
+                    writeValueWithResponse: async (u8) => {
+                      for (let i = 0; i < u8.length; i += 20) {
+                        const chunk = u8.slice(i, i + 20);
+                        await BluetoothLe.write({
+                          deviceId: dev.deviceId, service: serviceUuid, characteristic: charUuid,
+                          value: new DataView(chunk.buffer)
+                        });
+                      }
+                    },
+                    writeValue: async (u8) => {
+                      for (let i = 0; i < u8.length; i += 20) {
+                        const chunk = u8.slice(i, i + 20);
+                        await BluetoothLe.write({
+                          deviceId: dev.deviceId, service: serviceUuid, characteristic: charUuid,
+                          value: new DataView(chunk.buffer)
+                        });
+                      }
+                    },
+                    startNotifications: async () => {
+                      await BluetoothLe.startNotifications(
+                        { deviceId: dev.deviceId, service: serviceUuid, characteristic: charUuid },
+                        (res) => {
+                          if (res && res.value) {
+                            let dv = res.value;
+                            if (typeof dv === 'string') {
+                              const bytes = new Uint8Array(dv.match(/.{1,2}/g).map(h => parseInt(h, 16)));
+                              dv = new DataView(bytes.buffer);
+                            }
+                            charListeners.forEach(fn => fn({ target: { value: dv } }));
+                          }
+                        }
+                      );
+                    },
+                    addEventListener: (ev, cb) => { if (ev === 'characteristicvaluechanged') charListeners.push(cb); }
+                  };
+                }
+              })
+            };
+          }
+        }
+      };
     }
-  }else if(val.buffer){
-    rxLine+=dec.decode(new Uint8Array(val.buffer,val.byteOffset||0,val.byteLength||val.buffer.byteLength));
-  }
-  let i;
-  while((i=rxLine.indexOf('\n'))>=0){
-    const s=rxLine.slice(0,i).trim();
-    rxLine=rxLine.slice(i+1);
-    if(s)handleBleLine(s);
-  }
+  };
 }
+// === BATAS JEMBATAN BLUETOOTH ===
+
+let bleDev=null,rxChar=null,txChar=null,rxLine='',logoAck=null,isUploadingLogo=false;
+const enc=new TextEncoder(),dec=new TextDecoder();
 
 async function bleWrite(str){
   if(!rxChar)return;
   const data=enc.encode(str);
-  if(isCapAndroid()&&capDevId){
-    const {BluetoothLe}=window.Capacitor.Plugins;
-    for(let i=0;i<data.length;i+=20){
-      const c=data.subarray(i,i+20);
-      const hexVal=toHex(c);
-      try{
-        await BluetoothLe.write({deviceId:capDevId,service:NUS_SVC,characteristic:NUS_RX,value:hexVal});
-      }catch(e){
-        await BluetoothLe.writeWithoutResponse({deviceId:capDevId,service:NUS_SVC,characteristic:NUS_RX,value:hexVal});
-      }
-    }
-    return;
-  }
   for(let i=0;i<data.length;i+=180){
     const c=data.subarray(i,i+180);
     if(rxChar.writeValueWithoutResponse)await rxChar.writeValueWithoutResponse(c);
@@ -276,17 +323,6 @@ async function bleWrite(str){
 async function bleWriteLogo(str){
   if(!rxChar)return;
   const data=enc.encode(str);
-  if(isCapAndroid()&&capDevId){
-    const {BluetoothLe}=window.Capacitor.Plugins;
-    const step=20;
-    for(let i=0;i<data.length;i+=step){
-      const c=data.subarray(i,i+step);
-      const isLast=(i+step>=data.length);
-      if(!isLast)await BluetoothLe.writeWithoutResponse({deviceId:capDevId,service:NUS_SVC,characteristic:NUS_RX,value:toHex(c)});
-      else await BluetoothLe.write({deviceId:capDevId,service:NUS_SVC,characteristic:NUS_RX,value:toHex(c)});
-    }
-    return;
-  }
   const step=240;
   for(let i=0;i<data.length;i+=step){
     const c=data.subarray(i,i+step);
@@ -322,63 +358,24 @@ function handleBleLine(l){
 }
 
 async function startBleScan(){
-  // 1. JALUR APLIKASI ANDROID (.APK)
-  if(isCapAndroid()){
-    const {BluetoothLe}=window.Capacitor.Plugins;
-    if(capDevId){
-      try{await BluetoothLe.disconnect({deviceId:capDevId});}catch(e){}
-      resetBleUi();return;
-    }
-    try{
-      $('#bleStat').textContent='Menyiapkan Bluetooth...';$('#bleStat').style.color='#ff9800';
-      await BluetoothLe.initialize({ androidNeverForLocation: false });
-      
-      // Memaksa munculnya dialog sistem Android untuk menyalakan Bluetooth jika mati
-      try{
-        const st=await BluetoothLe.isEnabled();
-        if(!st.value) await BluetoothLe.enable();
-      }catch(errEnable){
-        // Fallback jika HP memblokir enable() otomatis, coba minta izin lokasi dulu
-        await BluetoothLe.requestLocation();
-      }
-
-      $('#bleStat').textContent='Memindai...';
-      const dev=await BluetoothLe.requestDevice({services:[NUS_SVC]});
-      capDevId=dev.deviceId;
-      await BluetoothLe.connect({deviceId:capDevId,onDisconnect:()=>resetBleUi()});
-      
-      try{await BluetoothLe.requestMtu({deviceId:capDevId,mtu:247});}catch(e){}
-
-      // Jeda 300ms agar service discovery Android stabil sebelum subscribe notifikasi
-      await new Promise(r=>setTimeout(r,300));
-
-      await BluetoothLe.startNotifications({deviceId:capDevId,service:NUS_SVC,characteristic:NUS_TX},res=>{
-        if(res&&res.value)processIncomingBytes(res.value);
-      });
-      rxChar=true;
-      $('#bleBtn').classList.add('on');$('#bleBtn').textContent='DISCONNECT';
-      $('#bleBadge').classList.add('on');$('#bleBadge').textContent='ONLINE';
-      $('#splash').classList.add('hide');
-      await bleWrite('DUMP\n');
-      if(tab===2)setRta(true);
-    }catch(e){
-      capDevId=null;
-      $('#bleStat').textContent='Tidak ketemu';$('#bleStat').style.color='#e53935';
-    }
-    return;
-  }
-
-  // 2. JALUR WINDOWS (.EXE) & BROWSER
   if(bleDev&&bleDev.gatt.connected){bleDev.gatt.disconnect();return;}
   if(!navigator.bluetooth){alert('Browser tidak mendukung Bluetooth! Gunakan Google Chrome di HP Android.');return;}
   try{
     $('#bleStat').textContent='Memindai...';$('#bleStat').style.color='#ff9800';
     bleDev=await navigator.bluetooth.requestDevice({filters:new Array({services:new Array(NUS_SVC)})});
-    bleDev.addEventListener('gattserverdisconnected',resetBleUi);
+    bleDev.addEventListener('gattserverdisconnected',()=>{
+      rxChar=null;pend={};sending=0;rtaWant=false;AE.collect=false;
+      $('#bleBtn').classList.remove('on');$('#bleBtn').textContent='CONNECT';
+      $('#bleBadge').classList.remove('on');$('#bleBadge').textContent='OFFLINE';
+      $('#bleStat').textContent='Tidak ketemu';$('#bleStat').style.color='#8b93a1';
+    });
     const srv=await bleDev.gatt.connect(),svc=await srv.getPrimaryService(NUS_SVC);
     rxChar=await svc.getCharacteristic(NUS_RX);txChar=await svc.getCharacteristic(NUS_TX);
     await txChar.startNotifications();
-    txChar.addEventListener('characteristicvaluechanged',e=>processIncomingBytes(e.target.value));
+    txChar.addEventListener('characteristicvaluechanged',e=>{
+      rxLine+=dec.decode(e.target.value);let i;
+      while((i=rxLine.indexOf('\n'))>=0){const s=rxLine.slice(0,i).trim();rxLine=rxLine.slice(i+1);if(s)handleBleLine(s);}
+    });
     $('#bleBtn').classList.add('on');$('#bleBtn').textContent='DISCONNECT';
     $('#bleBadge').classList.add('on');$('#bleBadge').textContent='ONLINE';
     $('#splash').classList.add('hide');
@@ -386,7 +383,6 @@ async function startBleScan(){
     if(tab===2)setRta(true);
   }catch(e){$('#bleStat').textContent='Tidak ketemu';$('#bleStat').style.color='#e53935';}
 }
-
 $('#btnSplashScan').onclick=startBleScan;
 $('#bleBtn').onclick=startBleScan;
 $('#btnSplashDemo').onclick=()=>{$('#splash').classList.add('hide');$('#bleBadge').textContent='DEMO';upd();gr();};
