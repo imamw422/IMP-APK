@@ -220,6 +220,8 @@ let bleDev=null,rxChar=null,txChar=null,rxLine='',logoAck=null,isUploadingLogo=f
 let capDevId=null;
 const enc=new TextEncoder(),dec=new TextDecoder();
 const isCapAndroid=()=>!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());
+
+// Konversi Uint8Array ke Hex String dengan spasi / tanpa spasi sesuai standar Capacitor BLE v6
 const toHex=u8=>Array.from(u8).map(b=>b.toString(16).padStart(2,'0')).join('');
 
 function resetBleUi(){
@@ -233,10 +235,11 @@ function processIncomingBytes(val){
   if(!val)return;
   if(typeof val==='string'){
     const clean=val.replace(/[^0-9a-fA-F]/g,'');
-    const bytes=new Uint8Array(clean.match(/.{1,2}/g).map(h=>parseInt(h,16)));
-    rxLine+=dec.decode(bytes);
+    if(clean.length>=2){
+      const bytes=new Uint8Array(clean.match(/.{1,2}/g).map(h=>parseInt(h,16)));
+      rxLine+=dec.decode(bytes);
+    }
   }else if(val.buffer){
-    // Menangani DataView atau TypedArray (Uint8Array) dari Capacitor Android & Browser
     rxLine+=dec.decode(new Uint8Array(val.buffer,val.byteOffset||0,val.byteLength||val.buffer.byteLength));
   }
   let i;
@@ -252,13 +255,13 @@ async function bleWrite(str){
   const data=enc.encode(str);
   if(isCapAndroid()&&capDevId){
     const {BluetoothLe}=window.Capacitor.Plugins;
-    // Potong per 20 byte agar 100% lolos batas MTU BLE Android
     for(let i=0;i<data.length;i+=20){
       const c=data.subarray(i,i+20);
+      const hexVal=toHex(c);
       try{
-        await BluetoothLe.writeWithoutResponse({deviceId:capDevId,service:NUS_SVC,characteristic:NUS_RX,value:toHex(c)});
+        await BluetoothLe.write({deviceId:capDevId,service:NUS_SVC,characteristic:NUS_RX,value:hexVal});
       }catch(e){
-        await BluetoothLe.write({deviceId:capDevId,service:NUS_SVC,characteristic:NUS_RX,value:toHex(c)});
+        await BluetoothLe.writeWithoutResponse({deviceId:capDevId,service:NUS_SVC,characteristic:NUS_RX,value:hexVal});
       }
     }
     return;
@@ -297,6 +300,27 @@ async function bleWriteLogo(str){
   }
 }
 
+function handleBleLine(l){
+  if(l.startsWith('M:')){
+    if(isUploadingLogo)return;
+    try{
+      const r=JSON.parse(l.slice(2));
+      M=r.m||M; D=r;
+      if(Array.isArray(r.r))R=r.r;
+      if(r.rev){if(!rev)rev=r.rev;else if(r.rev!=rev&&!sending){rev=r.rev;bleWrite('DUMP\n');}}
+      PF.forEach(f=>f());
+    }catch(e){}
+  }
+  else if(l.startsWith('R:')){
+    try{R=JSON.parse(l.slice(2));if(AE.collect)AE.buf.push(R.slice());PF.forEach(f=>f());}catch(e){}
+  }
+  else if(l.startsWith('K:')){const eq=l.indexOf('=');if(eq>2)P[l.slice(2,eq)]=parseFloat(l.slice(eq+1));}
+  else if(l.startsWith('SYS:')){try{Object.assign(ST,JSON.parse(l.slice(4)));$('#nm').textContent=ST.name||'IMP AUDIO';upd();}catch(e){}}
+  else if(l==='SYNC_DONE'){if(D&&D.rev)rev=D.rev;upd();gr();msg('SYNC');}
+  else if(l.startsWith('MSG:'))msg(l.slice(4));
+  else if(l==='LNEXT'&&logoAck){const fn=logoAck;logoAck=null;fn();}
+}
+
 async function startBleScan(){
   // 1. JALUR APLIKASI ANDROID (.APK)
   if(isCapAndroid()){
@@ -309,10 +333,13 @@ async function startBleScan(){
       $('#bleStat').textContent='Menyiapkan Bluetooth...';$('#bleStat').style.color='#ff9800';
       await BluetoothLe.initialize({ androidNeverForLocation: false });
       
-      // Otomatis memunculkan pop-up nyalakan Bluetooth jika sedang mati
-      const enabled=await BluetoothLe.isEnabled();
-      if(!enabled.value){
-        await BluetoothLe.enable();
+      // Memaksa munculnya dialog sistem Android untuk menyalakan Bluetooth jika mati
+      try{
+        const st=await BluetoothLe.isEnabled();
+        if(!st.value) await BluetoothLe.enable();
+      }catch(errEnable){
+        // Fallback jika HP memblokir enable() otomatis, coba minta izin lokasi dulu
+        await BluetoothLe.requestLocation();
       }
 
       $('#bleStat').textContent='Memindai...';
@@ -320,8 +347,10 @@ async function startBleScan(){
       capDevId=dev.deviceId;
       await BluetoothLe.connect({deviceId:capDevId,onDisconnect:()=>resetBleUi()});
       
-      // Minta negosiasi MTU lebih besar jika ESP32 mendukung
       try{await BluetoothLe.requestMtu({deviceId:capDevId,mtu:247});}catch(e){}
+
+      // Jeda 300ms agar service discovery Android stabil sebelum subscribe notifikasi
+      await new Promise(r=>setTimeout(r,300));
 
       await BluetoothLe.startNotifications({deviceId:capDevId,service:NUS_SVC,characteristic:NUS_TX},res=>{
         if(res&&res.value)processIncomingBytes(res.value);
@@ -357,6 +386,7 @@ async function startBleScan(){
     if(tab===2)setRta(true);
   }catch(e){$('#bleStat').textContent='Tidak ketemu';$('#bleStat').style.color='#e53935';}
 }
+
 $('#btnSplashScan').onclick=startBleScan;
 $('#bleBtn').onclick=startBleScan;
 $('#btnSplashDemo').onclick=()=>{$('#splash').classList.add('hide');$('#bleBadge').textContent='DEMO';upd();gr();};
