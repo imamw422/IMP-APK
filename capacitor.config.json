@@ -1,0 +1,6 @@
+{
+  "appId": "com.dsp.controller",
+  "appName": "DSP Controller",
+  "webDir": "www",
+  "bundledWebRuntime": false
+}
