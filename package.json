@@ -1,7 +1,7 @@
 {
-  "name": "imp-audio-dsp",
+  "name": "imp-audio-dlms",
   "version": "1.0.0",
-  "description": "Aplikasi Kontrol DSP via BLE",
+  "description": "IMP AUDIO DLMS 204 PRO DSP Controller",
   "main": "electron-main.js",
   "scripts": {
     "build-win": "electron-builder --win portable"
@@ -18,8 +18,8 @@
     "electron-builder": "^24.13.3"
   },
   "build": {
-    "appId": "com.impaudio.dsp",
-    "productName": "IMP AUDIO DSP",
+    "appId": "com.impaudio.dlms",
+    "productName": "IMP AUDIO DLMS",
     "directories": {
       "output": "dist-win"
     },
