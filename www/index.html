@@ -229,8 +229,17 @@ function resetBleUi(){
   $('#bleStat').textContent='Tidak ketemu';$('#bleStat').style.color='#8b93a1';
 }
 
-function processIncomingBytes(dv){
-  rxLine+=dec.decode(dv);let i;
+function processIncomingBytes(val){
+  if(!val)return;
+  if(typeof val==='string'){
+    const clean=val.replace(/[^0-9a-fA-F]/g,'');
+    const bytes=new Uint8Array(clean.match(/.{1,2}/g).map(h=>parseInt(h,16)));
+    rxLine+=dec.decode(bytes);
+  }else if(val.buffer){
+    // Menangani DataView atau TypedArray (Uint8Array) dari Capacitor Android & Browser
+    rxLine+=dec.decode(new Uint8Array(val.buffer,val.byteOffset||0,val.byteLength||val.buffer.byteLength));
+  }
+  let i;
   while((i=rxLine.indexOf('\n'))>=0){
     const s=rxLine.slice(0,i).trim();
     rxLine=rxLine.slice(i+1);
@@ -243,9 +252,14 @@ async function bleWrite(str){
   const data=enc.encode(str);
   if(isCapAndroid()&&capDevId){
     const {BluetoothLe}=window.Capacitor.Plugins;
-    for(let i=0;i<data.length;i+=180){
-      const c=data.subarray(i,i+180);
-      await BluetoothLe.writeWithoutResponse({deviceId:capDevId,service:NUS_SVC,characteristic:NUS_RX,value:toHex(c)});
+    // Potong per 20 byte agar 100% lolos batas MTU BLE Android
+    for(let i=0;i<data.length;i+=20){
+      const c=data.subarray(i,i+20);
+      try{
+        await BluetoothLe.writeWithoutResponse({deviceId:capDevId,service:NUS_SVC,characteristic:NUS_RX,value:toHex(c)});
+      }catch(e){
+        await BluetoothLe.write({deviceId:capDevId,service:NUS_SVC,characteristic:NUS_RX,value:toHex(c)});
+      }
     }
     return;
   }
@@ -259,9 +273,9 @@ async function bleWrite(str){
 async function bleWriteLogo(str){
   if(!rxChar)return;
   const data=enc.encode(str);
-  const step=240;
   if(isCapAndroid()&&capDevId){
     const {BluetoothLe}=window.Capacitor.Plugins;
+    const step=20;
     for(let i=0;i<data.length;i+=step){
       const c=data.subarray(i,i+step);
       const isLast=(i+step>=data.length);
@@ -270,6 +284,7 @@ async function bleWriteLogo(str){
     }
     return;
   }
+  const step=240;
   for(let i=0;i<data.length;i+=step){
     const c=data.subarray(i,i+step);
     const isLast=(i+step>=data.length);
@@ -291,19 +306,25 @@ async function startBleScan(){
       resetBleUi();return;
     }
     try{
-      $('#bleStat').textContent='Memindai...';$('#bleStat').style.color='#ff9800';
+      $('#bleStat').textContent='Menyiapkan Bluetooth...';$('#bleStat').style.color='#ff9800';
       await BluetoothLe.initialize({ androidNeverForLocation: false });
+      
+      // Otomatis memunculkan pop-up nyalakan Bluetooth jika sedang mati
+      const enabled=await BluetoothLe.isEnabled();
+      if(!enabled.value){
+        await BluetoothLe.enable();
+      }
+
+      $('#bleStat').textContent='Memindai...';
       const dev=await BluetoothLe.requestDevice({services:[NUS_SVC]});
       capDevId=dev.deviceId;
       await BluetoothLe.connect({deviceId:capDevId,onDisconnect:()=>resetBleUi()});
+      
+      // Minta negosiasi MTU lebih besar jika ESP32 mendukung
+      try{await BluetoothLe.requestMtu({deviceId:capDevId,mtu:247});}catch(e){}
+
       await BluetoothLe.startNotifications({deviceId:capDevId,service:NUS_SVC,characteristic:NUS_TX},res=>{
-        if(res&&res.value){
-          let dv=res.value;
-          if(typeof dv==='string'){
-            dv=new Uint8Array(dv.match(/.{1,2}/g).map(h=>parseInt(h,16)));
-          }
-          processIncomingBytes(dv);
-        }
+        if(res&&res.value)processIncomingBytes(res.value);
       });
       rxChar=true;
       $('#bleBtn').classList.add('on');$('#bleBtn').textContent='DISCONNECT';
