@@ -16,7 +16,7 @@ jobs:
       - name: Sedot Kode Web dari Repo Lama
         uses: actions/checkout@v4
         with:
-          repository: imamw422.github.io/Kikuk
+          repository: imamw422/Kikuk
           path: www
 
       - name: Siapkan Node.js
@@ -64,7 +64,7 @@ jobs:
       - name: Sedot Kode Web dari Repo Lama
         uses: actions/checkout@v4
         with:
-          repository: imamw422.github.io/Kikuk
+          repository: imamw422/Kikuk
           path: www
 
       - name: Siapkan Node.js
