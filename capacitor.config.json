@@ -1,6 +1,5 @@
 {
-  "appId": "com.impaudio.dsp",
-  "appName": "IMP DSP",
-  "webDir": "www",
-  "bundledWebRuntime": false
+  "appId": "com.impaudio.dlms",
+  "appName": "IMP AUDIO DLMS",
+  "webDir": "www"
 }
