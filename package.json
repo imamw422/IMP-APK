@@ -1,5 +1,5 @@
 {
-  "name": "dsp-controller",
+  "name": "imp-audio-dsp",
   "version": "1.0.0",
   "description": "Aplikasi Kontrol DSP via BLE",
   "main": "electron-main.js",
@@ -13,12 +13,13 @@
   },
   "devDependencies": {
     "@capacitor/cli": "^6.0.0",
+    "@capacitor/assets": "^3.0.5",
     "electron": "^30.0.0",
     "electron-builder": "^24.13.3"
   },
   "build": {
-    "appId": "com.dsp.controller",
-    "productName": "DSP Controller",
+    "appId": "com.impaudio.dsp",
+    "productName": "IMP AUDIO DSP",
     "directories": {
       "output": "dist-win"
     },
@@ -27,7 +28,8 @@
       "electron-main.js"
     ],
     "win": {
-      "target": "portable"
+      "target": "portable",
+      "icon": "www/logo-imp.png"
     }
   }
 }
