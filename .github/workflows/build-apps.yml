@@ -37,13 +37,6 @@ jobs:
           npx cap add android
           npx cap sync android
 
-
-      - name: Instal Paket & Buat Proyek Android
-        run: |
-          npm install
-          npx cap add android
-          npx cap sync android
-
       - name: Pasang Logo Aplikasi Android Otomatis
         run: |
           mkdir -p assets
