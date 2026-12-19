@@ -36,6 +36,18 @@ jobs:
           npx cap add android
           npx cap sync android
 
+      - name: Instal Paket & Buat Proyek Android
+        run: |
+          npm install
+          npx cap add android
+          npx cap sync android
+
+      - name: Pasang Logo Aplikasi Android Otomatis
+        run: |
+          mkdir -p assets
+          cp www/logo-imp.png assets/icon.png
+          npx capacitor-assets generate --android
+
       - name: Suntikkan Izin Bluetooth ke AndroidManifest
         run: |
           MANIFEST="android/app/src/main/AndroidManifest.xml"
