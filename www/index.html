@@ -1123,7 +1123,7 @@ go(0);
 </style>
 
 <script>
-// === JEMBATAN BLUETOOTH ANDROID APK v2 (BUFFER + DIAGNOSTIK) ===
+// === JEMBATAN BLUETOOTH ANDROID APK v3 (NATIVE LISTENER + DEBUG ALERT) ===
 (function(){
   if(!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform())) return;
   const { BluetoothLe } = window.Capacitor.Plugins;
@@ -1135,7 +1135,7 @@ go(0);
       requestDevice: async (options) => {
         await BluetoothLe.initialize({ androidNeverForLocation: false });
         try { const st = await BluetoothLe.isEnabled(); if (!st.value) await BluetoothLe.enable(); } catch (e) {}
-        const svc = options.filters[0].services[0];
+        const svc = options.filters[0].services[0].toLowerCase();
         const dev = await BluetoothLe.requestDevice({ services: [svc] });
         const listeners = {};
         return {
@@ -1158,82 +1158,77 @@ go(0);
                 }
               });
               this.connected = true;
-              await new Promise(r => setTimeout(r, 300));
+              await new Promise(r => setTimeout(r, 500));
               try { await BluetoothLe.requestMtu({ deviceId: dev.deviceId, mtu: 247 }); } catch (e) {}
 
               return {
-                getPrimaryService: async (serviceUuid) => ({
-                  getCharacteristic: async (charUuid) => {
-                    const charListeners = [];
-                    const pendingPackets = [];
-                    let rxCount = 0;
+                getPrimaryService: async (serviceUuid) => {
+                  const sUuid = serviceUuid.toLowerCase();
+                  return {
+                    getCharacteristic: async (charUuid) => {
+                      const cUuid = charUuid.toLowerCase();
+                      const charListeners = [];
+                      let rxShown = false;
 
-                    const dispatchBytes = (bytes) => {
-                      if (!bytes || !bytes.length) return;
-                      rxCount++;
-                      if (rxCount === 1 && typeof msg === 'function') msg('RX OK');
-                      const dv = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
-                      if (charListeners.length === 0) {
-                        pendingPackets.push(dv);
-                      } else {
-                        charListeners.forEach(fn => fn({ target: { value: dv } }));
-                      }
-                    };
-
-                    const sendChunks = async (u8, withResp) => {
-                      for (let i = 0; i < u8.length; i += 20) {
-                        const val = toHex(u8.slice(i, i + 20));
-                        try {
-                          if (withResp) await BluetoothLe.write({ deviceId: dev.deviceId, service: serviceUuid, characteristic: charUuid, value: val });
-                          else await BluetoothLe.writeWithoutResponse({ deviceId: dev.deviceId, service: serviceUuid, characteristic: charUuid, value: val });
-                        } catch (e1) {
+                      const sendChunks = async (u8, withResp) => {
+                        for (let i = 0; i < u8.length; i += 20) {
+                          const chunk = u8.slice(i, i + 20);
+                          const hexStr = toHex(chunk);
                           try {
-                            if (withResp) await BluetoothLe.writeWithoutResponse({ deviceId: dev.deviceId, service: serviceUuid, characteristic: charUuid, value: val });
-                            else await BluetoothLe.write({ deviceId: dev.deviceId, service: serviceUuid, characteristic: charUuid, value: val });
-                          } catch (e2) {
-                            if (typeof msg === 'function') msg('ERR TX');
-                          }
-                        }
-                      }
-                    };
-
-                    return {
-                      writeValueWithoutResponse: u8 => sendChunks(u8, false),
-                      writeValueWithResponse: u8 => sendChunks(u8, true),
-                      writeValue: u8 => sendChunks(u8, true),
-                      startNotifications: async () => {
-                        await BluetoothLe.startNotifications(
-                          { deviceId: dev.deviceId, service: serviceUuid, characteristic: charUuid },
-                          res => {
-                            if (!res || res.value == null) return;
-                            let bytes;
-                            if (typeof res.value === 'string') {
-                              const clean = res.value.replace(/[^0-9a-fA-F]/g, '');
-                              if (clean.length >= 2) bytes = new Uint8Array(clean.match(/.{1,2}/g).map(h => parseInt(h, 16)));
-                            } else if (res.value instanceof DataView) {
-                              bytes = new Uint8Array(res.value.buffer, res.value.byteOffset, res.value.byteLength);
-                            } else if (Array.isArray(res.value)) {
-                              bytes = new Uint8Array(res.value);
-                            } else if (res.value.buffer) {
-                              bytes = new Uint8Array(res.value.buffer);
+                            if (withResp) {
+                              await BluetoothLe.write({ deviceId: dev.deviceId, service: sUuid, characteristic: cUuid, value: hexStr });
+                            } else {
+                              await BluetoothLe.writeWithoutResponse({ deviceId: dev.deviceId, service: sUuid, characteristic: cUuid, value: hexStr });
                             }
-                            dispatchBytes(bytes);
-                          }
-                        );
-                        // Kirim ulang DUMP otomatis setelah listener siap
-                        setTimeout(() => { if (typeof bleWrite === 'function') bleWrite('DUMP\n'); }, 350);
-                      },
-                      addEventListener: (ev, cb) => {
-                        if (ev === 'characteristicvaluechanged') {
-                          charListeners.push(cb);
-                          while (pendingPackets.length > 0) {
-                            cb({ target: { value: pendingPackets.shift() } });
+                          } catch (e1) {
+                            try {
+                              await BluetoothLe.write({ deviceId: dev.deviceId, service: sUuid, characteristic: cUuid, value: hexStr });
+                            } catch (e2) {
+                              alert('Gagal kirim BLE: ' + (e2.message || JSON.stringify(e2)));
+                            }
                           }
                         }
-                      }
-                    };
-                  }
-                })
+                      };
+
+                      return {
+                        writeValueWithoutResponse: u8 => sendChunks(u8, false),
+                        writeValueWithResponse: u8 => sendChunks(u8, true),
+                        writeValue: u8 => sendChunks(u8, true),
+                        startNotifications: async () => {
+                          try {
+                            await BluetoothLe.startNotifications(
+                              { deviceId: dev.deviceId, service: sUuid, characteristic: cUuid },
+                              res => {
+                                if (!res || res.value == null) return;
+                                let bytes;
+                                if (typeof res.value === 'string') {
+                                  const clean = res.value.replace(/[^0-9a-fA-F]/g, '');
+                                  if (clean.length >= 2) bytes = new Uint8Array(clean.match(/.{1,2}/g).map(h => parseInt(h, 16)));
+                                } else if (res.value instanceof DataView) {
+                                  bytes = new Uint8Array(res.value.buffer, res.value.byteOffset, res.value.byteLength);
+                                } else if (Array.isArray(res.value)) {
+                                  bytes = new Uint8Array(res.value);
+                                } else if (res.value.buffer) {
+                                  bytes = new Uint8Array(res.value.buffer);
+                                }
+                                if (bytes && bytes.length > 0) {
+                                  if (!rxShown && typeof msg === 'function') { rxShown = true; msg('DATA MASUK'); }
+                                  const dv = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+                                  charListeners.forEach(fn => fn({ target: { value: dv } }));
+                                }
+                              }
+                            );
+                          } catch (errNotif) {
+                            alert('Gagal aktifkan Notifikasi TX: ' + (errNotif.message || JSON.stringify(errNotif)));
+                          }
+                        },
+                        addEventListener: (ev, cb) => {
+                          if (ev === 'characteristicvaluechanged') charListeners.push(cb);
+                        }
+                      };
+                    }
+                  };
+                }
               };
             }
           }
