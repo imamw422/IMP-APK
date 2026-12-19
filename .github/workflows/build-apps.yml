@@ -33,8 +33,10 @@ jobs:
       - name: Instal Paket & Buat Proyek Android
         run: |
           npm install
+          rm -rf android
           npx cap add android
           npx cap sync android
+
 
       - name: Instal Paket & Buat Proyek Android
         run: |
