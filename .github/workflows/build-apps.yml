@@ -1,7 +1,7 @@
 name: Build Android APK & Windows EXE
 
 on:
-  workflow_dispatch: # Jalankan manual lewat tombol di tab Actions
+  workflow_dispatch:
   push:
     branches: [ main, master ]
 
@@ -9,15 +9,8 @@ jobs:
   build-android:
     runs-on: ubuntu-latest
     steps:
-      - name: Ambil Config Repo Baru
+      - name: Ambil Kode Repo
         uses: actions/checkout@v4
-
-      # Otomatis menyedot seluruh isi web dari repo lama Anda ke dalam folder 'www'
-      - name: Sedot Kode Web dari Repo Lama
-        uses: actions/checkout@v4
-        with:
-          repository: imamw422/Kikuk
-          path: www
 
       - name: Siapkan Node.js
         uses: actions/setup-node@v4
@@ -43,10 +36,10 @@ jobs:
           cp www/logo-imp.png assets/icon.png
           npx capacitor-assets generate --android
 
-      - name: Suntikkan Izin Bluetooth ke AndroidManifest
+      - name: Suntikkan Izin Bluetooth & Lokasi ke AndroidManifest
         run: |
           MANIFEST="android/app/src/main/AndroidManifest.xml"
-          PERMS='<uses-permission android:name="android.permission.BLUETOOTH" android:maxSdkVersion="30" /><uses-permission android:name="android.permission.BLUETOOTH_ADMIN" android:maxSdkVersion="30" /><uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" android:maxSdkVersion="30" /><uses-permission android:name="android.permission.BLUETOOTH_SCAN" android:usesPermissionFlags="neverForLocation" /><uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />'
+          PERMS='<uses-permission android:name="android.permission.BLUETOOTH" /><uses-permission android:name="android.permission.BLUETOOTH_ADMIN" /><uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" /><uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" /><uses-permission android:name="android.permission.BLUETOOTH_SCAN" /><uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />'
           sed -i "s|<application|$PERMS\n    <application|g" $MANIFEST
 
       - name: Compile File APK
@@ -58,21 +51,14 @@ jobs:
       - name: Simpan Hasil APK
         uses: actions/upload-artifact@v4
         with:
-          name: Aplikasi-DSP-Android
+          name: IMP-AUDIO-DLMS-Android
           path: android/app/build/outputs/apk/debug/app-debug.apk
 
   build-windows:
     runs-on: windows-latest
     steps:
-      - name: Ambil Config Repo Baru
+      - name: Ambil Kode Repo
         uses: actions/checkout@v4
-
-      # Otomatis menyedot seluruh isi web dari repo lama Anda ke dalam folder 'www'
-      - name: Sedot Kode Web dari Repo Lama
-        uses: actions/checkout@v4
-        with:
-          repository: imamw422/Kikuk
-          path: www
 
       - name: Siapkan Node.js
         uses: actions/setup-node@v4
@@ -87,5 +73,5 @@ jobs:
       - name: Simpan Hasil EXE
         uses: actions/upload-artifact@v4
         with:
-          name: Aplikasi-DSP-Windows
+          name: IMP-AUDIO-DLMS-Windows
           path: dist-win/*.exe
