@@ -216,9 +216,16 @@ let vCur=new Array(-90,-90,-90,-90,-90,-90);
 const NUS_SVC='6e400001-b5a3-f393-e0a9-e50e24dcca9e';
 const NUS_RX='6e400002-b5a3-f393-e0a9-e50e24dcca9e';
 const NUS_TX='6e400003-b5a3-f393-e0a9-e50e24dcca9e';
-  // === JEMBATAN BLUETOOTH KHUSUS ANDROID APK (JANGAN UBAH KODE ASLI DI BAWAHNYA) ===
+// === JEMBATAN BLUETOOTH ANDROID APK (DIAGNOSTIK & FIX SERIALISASI) ===
 if (!navigator.bluetooth && window.Capacitor && window.Capacitor.isNativePlatform()) {
   const { BluetoothLe } = window.Capacitor.Plugins;
+
+  // Konversi Uint8Array ke format yang diterima Capacitor Android Bridge
+  const toCapVal = (u8) => {
+    // Capacitor BLE Android menerima string hex (contoh: "44554d500a")
+    return Array.from(u8).map(b => b.toString(16).padStart(2, '0')).join('');
+  };
+
   navigator.bluetooth = {
     requestDevice: async (options) => {
       await BluetoothLe.initialize({ androidNeverForLocation: false });
@@ -246,55 +253,69 @@ if (!navigator.bluetooth && window.Capacitor && window.Capacitor.isNativePlatfor
               }
             });
             this.connected = true;
+            // Jeda wajib agar service & descriptor 0x2902 (CCCD) siap di Android
+            await new Promise(r => setTimeout(r, 400));
             try { await BluetoothLe.requestMtu({ deviceId: dev.deviceId, mtu: 247 }); } catch (e) {}
+
             return {
               getPrimaryService: async (serviceUuid) => ({
                 getCharacteristic: async (charUuid) => {
                   const charListeners = [];
+                  const writeChunked = async (u8, withResp) => {
+                    for (let i = 0; i < u8.length; i += 20) {
+                      const chunk = u8.slice(i, i + 20);
+                      const val = toCapVal(chunk);
+                      try {
+                        if (withResp) {
+                          await BluetoothLe.write({ deviceId: dev.deviceId, service: serviceUuid, characteristic: charUuid, value: val });
+                        } else {
+                          await BluetoothLe.writeWithoutResponse({ deviceId: dev.deviceId, service: serviceUuid, characteristic: charUuid, value: val });
+                        }
+                      } catch (err) {
+                        // Fallback otomatis ke mode tulis sebaliknya jika karakteristik ESP32 hanya mendukung salah satu
+                        try {
+                          if (withResp) {
+                            await BluetoothLe.writeWithoutResponse({ deviceId: dev.deviceId, service: serviceUuid, characteristic: charUuid, value: val });
+                          } else {
+                            await BluetoothLe.write({ deviceId: dev.deviceId, service: serviceUuid, characteristic: charUuid, value: val });
+                          }
+                        } catch (err2) {
+                          if (typeof msg === 'function') msg('ERR TX');
+                        }
+                      }
+                    }
+                  };
+
                   return {
-                    writeValueWithoutResponse: async (u8) => {
-                      for (let i = 0; i < u8.length; i += 20) {
-                        const chunk = u8.slice(i, i + 20);
-                        await BluetoothLe.writeWithoutResponse({
-                          deviceId: dev.deviceId, service: serviceUuid, characteristic: charUuid,
-                          value: new DataView(chunk.buffer)
-                        });
-                      }
-                    },
-                    writeValueWithResponse: async (u8) => {
-                      for (let i = 0; i < u8.length; i += 20) {
-                        const chunk = u8.slice(i, i + 20);
-                        await BluetoothLe.write({
-                          deviceId: dev.deviceId, service: serviceUuid, characteristic: charUuid,
-                          value: new DataView(chunk.buffer)
-                        });
-                      }
-                    },
-                    writeValue: async (u8) => {
-                      for (let i = 0; i < u8.length; i += 20) {
-                        const chunk = u8.slice(i, i + 20);
-                        await BluetoothLe.write({
-                          deviceId: dev.deviceId, service: serviceUuid, characteristic: charUuid,
-                          value: new DataView(chunk.buffer)
-                        });
-                      }
-                    },
+                    writeValueWithoutResponse: (u8) => writeChunked(u8, false),
+                    writeValueWithResponse: (u8) => writeChunked(u8, true),
+                    writeValue: (u8) => writeChunked(u8, true),
                     startNotifications: async () => {
                       await BluetoothLe.startNotifications(
                         { deviceId: dev.deviceId, service: serviceUuid, characteristic: charUuid },
                         (res) => {
-                          if (res && res.value) {
-                            let dv = res.value;
-                            if (typeof dv === 'string') {
-                              const bytes = new Uint8Array(dv.match(/.{1,2}/g).map(h => parseInt(h, 16)));
-                              dv = new DataView(bytes.buffer);
-                            }
+                          if (!res || res.value == null) return;
+                          let bytes;
+                          if (typeof res.value === 'string') {
+                            const clean = res.value.replace(/[^0-9a-fA-F]/g, '');
+                            bytes = new Uint8Array(clean.match(/.{1,2}/g).map(h => parseInt(h, 16)));
+                          } else if (res.value instanceof DataView) {
+                            bytes = new Uint8Array(res.value.buffer, res.value.byteOffset, res.value.byteLength);
+                          } else if (Array.isArray(res.value)) {
+                            bytes = new Uint8Array(res.value);
+                          } else if (res.value.buffer) {
+                            bytes = new Uint8Array(res.value.buffer);
+                          }
+                          if (bytes && bytes.length > 0) {
+                            const dv = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
                             charListeners.forEach(fn => fn({ target: { value: dv } }));
                           }
                         }
                       );
                     },
-                    addEventListener: (ev, cb) => { if (ev === 'characteristicvaluechanged') charListeners.push(cb); }
+                    addEventListener: (ev, cb) => {
+                      if (ev === 'characteristicvaluechanged') charListeners.push(cb);
+                    }
                   };
                 }
               })
