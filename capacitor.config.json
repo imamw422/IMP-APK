@@ -1,6 +1,6 @@
 {
-  "appId": "com.dsp.controller",
-  "appName": "DSP Controller",
+  "appId": "com.impaudio.dsp",
+  "appName": "IMP DSP",
   "webDir": "www",
   "bundledWebRuntime": false
 }
