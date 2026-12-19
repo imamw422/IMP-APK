@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
-<title>IMP AUDIO DLMS</title>
+<title>DLM AUDIO PENTING</title>
 <style>
 :root{
   --bg:#121316;--card:#1b1d22;--brd:#2f343d;--t:#f2f4f8;--m:#8b93a1;
@@ -21,11 +21,6 @@ body{padding-bottom:68px}
 .btn-scan-top{padding:11px 28px;border-radius:6px;border:1px solid #3c414b;background:linear-gradient(#2d3139,#1e2127);color:#fff;font-size:15px;font-weight:700;cursor:pointer;box-shadow:0 3px 8px #0006}
 .sp-mid{display:flex;flex-direction:column;align-items:center;justify-content:center;margin:auto 0}
 .sp-logo{width:100%;max-width:340px;height:auto;object-fit:contain;filter:drop-shadow(0 8px 24px #000a)}
-.sp-logo{animation: impPulse 2.2s infinite ease-in-out;}
-@keyframes impPulse{
-  0%,100%{transform:scale(0.97);filter:drop-shadow(0 8px 20px #000a)}
-  50%{transform:scale(1.03);filter:drop-shadow(0 8px 28px rgba(255,140,26,0.45))}
-}
 .sp-bot{text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px}
 .rot-txt{color:var(--acc);font-size:13px;font-weight:600}
 .sp-act{display:flex;align-items:center;justify-content:center;gap:18px;width:100%}
@@ -45,9 +40,9 @@ header{position:sticky;top:0;z-index:20;background:#181a1f;border-bottom:1px sol
 .hbtn.con.on{background:linear-gradient(#25854e,#185934);color:#fff}
 .hbtn.ico{width:32px;padding:0;font-size:14px}
 nav{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;gap:6px;background:#14161a;border-top:1px solid #2c303a;padding:6px 8px}
-nav button{flex:1;height:50px;border-radius:6px;border:1px solid #2b303a;background:linear-gradient(#262a32,#191b20);color:var(--m);font-size:10.5px;font-weight:800;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer}
+tombol navigasi{flex:1;height:50px;border-radius:6px;border:1px solid #2b303a;background:linear-gradient(#262a32,#191b20);color:var(--m);font-size:10.5px;font-weight:800;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer}
 nav button svg{width:18px;height:18px;fill:currentColor}
-nav button.on{color:var(--acc);border-color:#593a1e;background:linear-gradient(#2e2722,#1c1917);box-shadow:inset 0 2px 0 var(--acc)}
+tombol navigasi.on{warna:var(--acc);warna-batas:#593a1e;latar-belakang:gradien-linier(#2e2722,#1c1917);bayangan-kotak:inset 0 2px 0 var(--acc)}
 main{padding:8px;max-width:100%}
 .card{background:var(--card);border:1px solid var(--brd);border-radius:8px;padding:10px;margin-bottom:9px}
 .ctitle{font-size:11.5px;font-weight:800;color:#d6dde8;text-transform:uppercase;letter-spacing:.6px;margin-bottom:8px;display:flex;align-items:center;justify-content:space-between}
@@ -72,7 +67,7 @@ input[type=range].vfader::-webkit-slider-thumb{-webkit-appearance:none;width:22p
 
 .rt-svg{width:100%;height:145px;display:block;background:#14161a;border:1px solid #282c34;border-radius:6px}
 .subtabs{display:flex;gap:4px;overflow-x:auto;margin-bottom:9px;padding-bottom:2px}
-.subtabs button{flex:1;min-width:62px;padding:8px 6px;border-radius:5px;border:1px solid #2f343e;background:#1e2128;color:#b0b8c6;font-size:11px;font-weight:800;cursor:pointer;white-space:nowrap}
+Tombol .subtabs{flex:1;min-width:62px;padding:8px 6px;border-radius:5px;border:1px solid #2f343e;background:#1e2128;color:#b0b8c6;font-size:11px;font-weight:800;cursor:pointer;white-space:nowrap}
 .subtabs button.on{background:var(--acc);border-color:#ffb057;color:#111}
 .ch-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
 .ch-name{display:flex;align-items:center;gap:6px;font-weight:800;font-size:12.5px}
@@ -106,7 +101,7 @@ canvas{width:100%;height:155px;display:block;border-radius:6px;background:#11131
 .btn-on.ph{padding:5px 1px}
 .btn-on.ph.on{background:linear-gradient(#2a5d8f,#17395a);border-color:#4fc3f7;color:#e1f5fe}
 .note{font-size:11px;color:var(--m);line-height:1.45;font-weight:600;text-transform:none;letter-spacing:0}
-.rt2{height:auto;aspect-ratio:420/150}
+.rt2{tinggi:otomatis;rasio-aspek:420/150}
 .rb{cursor:pointer}
 .rb rect{fill:#1d2027;stroke:#363c47;stroke-width:1}
 .rb text{fill:#8b93a1;font:700 9px sans-serif;text-anchor:middle;pointer-events:none}
@@ -144,10 +139,10 @@ canvas{width:100%;height:155px;display:block;border-radius:6px;background:#11131
   <div class="sp-top">
     <div class="sp-brand">IMP AUDIO</div>
     <div class="sp-stat" id="bleStat">Tidak ketemu</div>
-    <button class="btn-scan-top" id="btnSplashScan">Scan</button>
+    <button class="btn-scan-top" id="btnSplashScan">Pindai</button>
   </div>
   <div class="sp-mid">
-    <img id="splashLogo" src="logo-imp.png" class="sp-logo" alt="IMP AUDIO" onerror="this.style.display='none'">
+    <img id="splashLogo" src="logo-imp.png" class="sp-logo" alt="AUDIO PENTING" onerror="this.style.display='none'">
   </div>
   <div class="sp-bot">
     <div class="rot-txt">Putar HP ke mode lanskap</div>
@@ -155,18 +150,18 @@ canvas{width:100%;height:155px;display:block;border-radius:6px;background:#11131
       <div class="dots-box">••••</div>
       <button class="btn-demo-link" id="btnSplashDemo">Masuk tanpa alat</button>
     </div>
-    <div class="sp-foot">IMP AUDIO DLMS 204 PRO • 48kHz DSP<br>Bluetooth Low Energy Control</div>
+    <div class="sp-foot">IMP AUDIO DLMS 204 PRO • DSP 48kHz<br>Kontrol Energi Rendah Bluetooth</div>
   </div>
 </div>
 
 <header>
   <img id="hdrLogo" src="logo-imp.png" class="hd-logo" alt="IMP" onerror="this.style.display='none'">
   <div class="hd-info">
-    <span class="hd-title" id="nm">IMP AUDIO</span>
+    <span class="hd-title" id="nm">AUDIO PENTING</span>
     <span class="hd-badge" id="bleBadge">OFFLINE</span>
   </div>
   <div class="hd-btns">
-    <button class="hbtn con" id="bleBtn">CONNECT</button>
+    <button class="hbtn con" id="bleBtn">HUBUNGKAN</button>
     <button class="hbtn" id="btnQuickSave">SIMPAN</button>
     <button class="hbtn ico" id="btnHome" title="Mixer">⌂</button>
     <button class="hbtn ico" id="btnMenu" title="Sistem">☰</button>
@@ -177,19 +172,19 @@ canvas{width:100%;height:155px;display:block;border-radius:6px;background:#11131
 
 <nav id="nv">
   <button data-t="0" class="on">
-    <svg viewBox="0 0 24 24"><path d="M7 3v18h2V3H7zm8 0v18h2V3h-2zM5 8h6v3H5V8zm8 5h6v3h-6v-3z"/></svg>
+    <svg viewBox="0 0 24 24"><path d="M7 3v18h2V3H7zm8 0v18h2V3h-2zM5 8h6v3H5V8zm8 5h6v3h-6v-3z/svg>
     <span>MIXER</span>
   </button>
   <button data-t="1">
-    <svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg>
+    <svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z/svg>
     <span>KANAL</span>
   </button>
   <button data-t="2">
-    <svg viewBox="0 0 24 24"><path d="M4 18h2V10H4v8zm4 0h2V6H8v12zm4 0h2v-5h-2v5zm4 0h2V8h-2v10zm4 0h2v-7h-2v7z"/></svg>
+    <svg viewBox="0 0 24 24"><path d="M4 18h2V10H4v8zm4 0h2V6H8v12zm4 0h2v-5h-2v5zm4 0h2V8h-2v10zm4 0h2v-7h-2v7z/svg>
     <span>SINYAL</span>
   </button>
   <button data-t="3">
-    <svg viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.3.06-.61.06-.94s-.02-.64-.07-.94l2.03-1.58a.5.5 0 0 0 .12-.61l-1.92-3.32a.5.5 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.5.5 0 0 0-.48-.41h-3.84a.5.5 0 0 0-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.5.5 0 0 0-.59.22L2.74 8.87a.5.5 0 0 0 .12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.5.5 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6A3.6 3.6 0 1 1 12 8.4a3.6 3.6 0 0 1 0 7.2z"/></svg>
+    <svg viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.3.06-.61.06-.94s-.02-.64-.07-.94l2.03-1.58a.5.5 0 0 0 .12-.61l-1.92-3.32a.5.5 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.5.5 0 0 0-.48-.41h-3.84a.5.5 0 0 0-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.5.5 0 0 0-.59.22L2.74 8.87a.5.5 0 0 0 .12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.5.5 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6A3.6 3.6 0 1 1 12 8.4a3.6 3.6 0 0 1 0 7.2z/svg>
     <span>SISTEM</span>
   </button>
 </nav>
@@ -209,161 +204,49 @@ let P={},ST={slots:new Array(0,0,0,0,0),names:new Array('','','','',''),fw:'1.10
 let scrollTarget=null,rtaWant=false,rtaSrc=2;
 const RTA_F=new Array(25,40,63,100,160,250,400,630,1000,1600,2500,4000,6300,10000,14000,18000);
 const AE={collect:false,buf:new Array(),res:null,out:0,house:false};
-let U=new Array(),PF=new Array(),GR=new Array(),VU=new Array(),tab=0,subTab=0,ch=2,bd=0;
-let M=new Array(-90,-90,-90,-90,-90,-90),D={},R=new Array(),pend={},sending=0,rev=0;
+misalkan U=new Array(),PF=new Array(),GR=new Array(),VU=new Array(),tab=0,subTab=0,ch=2,bd=0;
+misalkan M=new Array(-90,-90,-90,-90,-90,-90),D={},R=new Array(),pend={},sending=0,rev=0;
 let vCur=new Array(-90,-90,-90,-90,-90,-90);
 
 const NUS_SVC='6e400001-b5a3-f393-e0a9-e50e24dcca9e';
 const NUS_RX='6e400002-b5a3-f393-e0a9-e50e24dcca9e';
 const NUS_TX='6e400003-b5a3-f393-e0a9-e50e24dcca9e';
-// === JEMBATAN BLUETOOTH ANDROID APK (DIAGNOSTIK & FIX SERIALISASI) ===
-if (!navigator.bluetooth && window.Capacitor && window.Capacitor.isNativePlatform()) {
-  const { BluetoothLe } = window.Capacitor.Plugins;
-
-  // Konversi Uint8Array ke format yang diterima Capacitor Android Bridge
-  const toCapVal = (u8) => {
-    // Capacitor BLE Android menerima string hex (contoh: "44554d500a")
-    return Array.from(u8).map(b => b.toString(16).padStart(2, '0')).join('');
-  };
-
-  navigator.bluetooth = {
-    requestDevice: async (options) => {
-      await BluetoothLe.initialize({ androidNeverForLocation: false });
-      try { const st = await BluetoothLe.isEnabled(); if (!st.value) await BluetoothLe.enable(); } catch (e) {}
-      const svc = options.filters[0].services[0];
-      const dev = await BluetoothLe.requestDevice({ services: [svc] });
-      const listeners = {};
-      return {
-        id: dev.deviceId,
-        name: dev.name,
-        addEventListener: (ev, cb) => { listeners[ev] = cb; },
-        gatt: {
-          connected: false,
-          disconnect: async function() {
-            await BluetoothLe.disconnect({ deviceId: dev.deviceId });
-            this.connected = false;
-            if (listeners['gattserverdisconnected']) listeners['gattserverdisconnected']();
-          },
-          connect: async function() {
-            await BluetoothLe.connect({
-              deviceId: dev.deviceId,
-              onDisconnect: () => {
-                this.connected = false;
-                if (listeners['gattserverdisconnected']) listeners['gattserverdisconnected']();
-              }
-            });
-            this.connected = true;
-            // Jeda wajib agar service & descriptor 0x2902 (CCCD) siap di Android
-            await new Promise(r => setTimeout(r, 400));
-            try { await BluetoothLe.requestMtu({ deviceId: dev.deviceId, mtu: 247 }); } catch (e) {}
-
-            return {
-              getPrimaryService: async (serviceUuid) => ({
-                getCharacteristic: async (charUuid) => {
-                  const charListeners = [];
-                  const writeChunked = async (u8, withResp) => {
-                    for (let i = 0; i < u8.length; i += 20) {
-                      const chunk = u8.slice(i, i + 20);
-                      const val = toCapVal(chunk);
-                      try {
-                        if (withResp) {
-                          await BluetoothLe.write({ deviceId: dev.deviceId, service: serviceUuid, characteristic: charUuid, value: val });
-                        } else {
-                          await BluetoothLe.writeWithoutResponse({ deviceId: dev.deviceId, service: serviceUuid, characteristic: charUuid, value: val });
-                        }
-                      } catch (err) {
-                        // Fallback otomatis ke mode tulis sebaliknya jika karakteristik ESP32 hanya mendukung salah satu
-                        try {
-                          if (withResp) {
-                            await BluetoothLe.writeWithoutResponse({ deviceId: dev.deviceId, service: serviceUuid, characteristic: charUuid, value: val });
-                          } else {
-                            await BluetoothLe.write({ deviceId: dev.deviceId, service: serviceUuid, characteristic: charUuid, value: val });
-                          }
-                        } catch (err2) {
-                          if (typeof msg === 'function') msg('ERR TX');
-                        }
-                      }
-                    }
-                  };
-
-                  return {
-                    writeValueWithoutResponse: (u8) => writeChunked(u8, false),
-                    writeValueWithResponse: (u8) => writeChunked(u8, true),
-                    writeValue: (u8) => writeChunked(u8, true),
-                    startNotifications: async () => {
-                      await BluetoothLe.startNotifications(
-                        { deviceId: dev.deviceId, service: serviceUuid, characteristic: charUuid },
-                        (res) => {
-                          if (!res || res.value == null) return;
-                          let bytes;
-                          if (typeof res.value === 'string') {
-                            const clean = res.value.replace(/[^0-9a-fA-F]/g, '');
-                            bytes = new Uint8Array(clean.match(/.{1,2}/g).map(h => parseInt(h, 16)));
-                          } else if (res.value instanceof DataView) {
-                            bytes = new Uint8Array(res.value.buffer, res.value.byteOffset, res.value.byteLength);
-                          } else if (Array.isArray(res.value)) {
-                            bytes = new Uint8Array(res.value);
-                          } else if (res.value.buffer) {
-                            bytes = new Uint8Array(res.value.buffer);
-                          }
-                          if (bytes && bytes.length > 0) {
-                            const dv = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
-                            charListeners.forEach(fn => fn({ target: { value: dv } }));
-                          }
-                        }
-                      );
-                    },
-                    addEventListener: (ev, cb) => {
-                      if (ev === 'characteristicvaluechanged') charListeners.push(cb);
-                    }
-                  };
-                }
-              })
-            };
-          }
-        }
-      };
-    }
-  };
-}
-// === BATAS JEMBATAN BLUETOOTH ===
-
 let bleDev=null,rxChar=null,txChar=null,rxLine='',logoAck=null,isUploadingLogo=false;
-const enc=new TextEncoder(),dec=new TextDecoder();
+const enc = new TextEncoder(), dec = new TextDecoder();
 
 async function bleWrite(str){
-  if(!rxChar)return;
+  jika (!rxChar) kembali;
   const data=enc.encode(str);
   for(let i=0;i<data.length;i+=180){
     const c=data.subarray(i,i+180);
-    if(rxChar.writeValueWithoutResponse)await rxChar.writeValueWithoutResponse(c);
+    jika(rxChar.writeValueWithoutResponse)await rxChar.writeValueWithoutResponse(c);
     else await rxChar.writeValue(c);
   }
 }
 
 async function bleWriteLogo(str){
-  if(!rxChar)return;
+  jika (!rxChar) kembali;
   const data=enc.encode(str);
   const step=240;
   for(let i=0;i<data.length;i+=step){
     const c=data.subarray(i,i+step);
     const isLast=(i+step>=data.length);
-    if(!isLast && rxChar.writeValueWithoutResponse){
+    jika (!isLast && rxChar.writeValueWithoutResponse) {
       await rxChar.writeValueWithoutResponse(c);
     }else{
-      if(rxChar.writeValueWithResponse)await rxChar.writeValueWithResponse(c);
+      jika(rxChar.writeValueWithResponse)await rxChar.writeValueWithResponse(c);
       else await rxChar.writeValue(c);
     }
   }
 }
 
-function handleBleLine(l){
-  if(l.startsWith('M:')){
-    if(isUploadingLogo)return;
-    try{
+fungsi handleBleLine(l){
+  jika(l.startsWith('M:')){
+    jika (isUploadingLogo) kembali;
+    coba{
       const r=JSON.parse(l.slice(2));
-      M=r.m||M; D=r;
-      if(Array.isArray(r.r))R=r.r;
+      M=rm||M; D=r;
+      jika(Array.isArray(rr))R=rr;
       if(r.rev){if(!rev)rev=r.rev;else if(r.rev!=rev&&!sending){rev=r.rev;bleWrite('DUMP\n');}}
       PF.forEach(f=>f());
     }catch(e){}
@@ -379,29 +262,29 @@ function handleBleLine(l){
 }
 
 async function startBleScan(){
-  if(bleDev&&bleDev.gatt.connected){bleDev.gatt.disconnect();return;}
+  jika(bleDev&&bleDev.gatt.connected){bleDev.gatt.disconnect();return;}
   if(!navigator.bluetooth){alert('Browser tidak mendukung Bluetooth! Gunakan Google Chrome di HP Android.');return;}
-  try{
+  coba{
     $('#bleStat').textContent='Memindai...';$('#bleStat').style.color='#ff9800';
     bleDev=await navigator.bluetooth.requestDevice({filters:new Array({services:new Array(NUS_SVC)})});
     bleDev.addEventListener('gattserverdisconnected',()=>{
       rxChar=null;pend={};sending=0;rtaWant=false;AE.collect=false;
-      $('#bleBtn').classList.remove('on');$('#bleBtn').textContent='CONNECT';
+      $('#bleBtn').classList.remove('on');$('#bleBtn').textContent='HUBUNGI';
       $('#bleBadge').classList.remove('on');$('#bleBadge').textContent='OFFLINE';
       $('#bleStat').textContent='Tidak ketemu';$('#bleStat').style.color='#8b93a1';
     });
-    const srv=await bleDev.gatt.connect(),svc=await srv.getPrimaryService(NUS_SVC);
+    const srv = await bleDev.gatt.connect(), svc = await srv.getPrimaryService(NUS_SVC);
     rxChar=await svc.getCharacteristic(NUS_RX);txChar=await svc.getCharacteristic(NUS_TX);
     await txChar.startNotifications();
     txChar.addEventListener('characteristicvaluechanged',e=>{
       rxLine+=dec.decode(e.target.value);let i;
       while((i=rxLine.indexOf('\n'))>=0){const s=rxLine.slice(0,i).trim();rxLine=rxLine.slice(i+1);if(s)handleBleLine(s);}
     });
-    $('#bleBtn').classList.add('on');$('#bleBtn').textContent='DISCONNECT';
+    $('#bleBtn').classList.add('on');$('#bleBtn').textContent='PUTUSKAN SAMBUNGAN';
     $('#bleBadge').classList.add('on');$('#bleBadge').textContent='ONLINE';
     $('#splash').classList.add('hide');
     await bleWrite('DUMP\n');
-    if(tab===2)setRta(true);
+    jika (tab===2) setRta(true);
   }catch(e){$('#bleStat').textContent='Tidak ketemu';$('#bleStat').style.color='#e53935';}
 }
 $('#btnSplashScan').onclick=startBleScan;
@@ -417,8 +300,8 @@ const fq=f=>f>=1000?(f/1000).toFixed(2)+' kHz':f.toFixed(f<100?1:0)+' Hz';
 const msg=t=>{const b=$('#bleBadge');b.textContent=t;setTimeout(()=>{b.textContent=rxChar?'ONLINE':'OFFLINE'},2200)};
 
 
-function setRta(on){
-  if(!on&&!rtaWant)return;
+fungsi setRta(on){
+  jika (!on && !rtaWant) kembali;
   rtaWant=on;
   if(rxChar)bleWrite(on?('RTA:1:'+rtaSrc+'\n'):'RTA:0\n').catch(()=>{});
 }
@@ -426,12 +309,12 @@ const sysT={};
 function sysSend(key,v){clearTimeout(sysT[key]);sysT[key]=setTimeout(()=>{bleWrite('SYS:'+key+'='+v+'\n').catch(()=>{})},70);}
 function jump(c,sub,anchor){ch=c;subTab=sub;scrollTarget=anchor||null;go(1);}
 function slotName(i){return(ST.names&&ST.names[i])||(ST.slots[i]?'SLOT '+(i+1):'KOSONG');}
-function cleanName(t){return String(t||'').toUpperCase().replace(/[^A-Z0-9 .\-]/g,'').trim().slice(0,10);}
-function renameSlot(i){
-  if(!ST.slots[i]){msg('SLOT KOSONG');return;}
+fungsi cleanName(t){return String(t||'').toUpperCase().replace(/[^A-Z0-9 .\-]/g,'').trim().slice(0,10);}
+fungsi renameSlot(i){
+  jika(!ST.slots[i]){msg('SLOT KOSONG');return;}
   const cur=(ST.names&&ST.names[i])||'';
   const t=prompt('Nama slot '+(i+1)+' (maks 10 karakter: huruf, angka, spasi, titik, strip)',cur);
-  if(t===null)return;
+  jika(t===null)kembali;
   const nm=cleanName(t);
   bleWrite('PRE:name:'+(i+1)+':'+nm+'\n').catch(()=>{});
   ST.names[i]=nm||('SLOT '+(i+1));upd();
@@ -439,14 +322,14 @@ function renameSlot(i){
 function openModal(html){const b=$('#mbox');b.innerHTML='';b.append(html);$('#mdl').classList.add('on');}
 function closeModal(){$('#mdl').classList.remove('on');}
 $('#mdl').onclick=e=>{if(e.target.id==='mdl')closeModal();};
-function openSaveModal(){
+fungsi openSaveModal(){
   const w=E('div');w.append(E('h3','','Simpan ke preset'));
-  w.append(E('div','note','Pilih slot untuk menimpa pengaturan sekarang. Slot yang terisi akan tertimpa.'));
+  w.append(E('div','note','Pilih slot untuk membantu pengaturan sekarang. Slot yang terisi akan tertimpa.'));
   for(let i=0;i<5;i++){
     const r=E('div','srow'),b=E('button','gbtn'+(ST.slots[i]?'':' on'),'SIMPAN');
     r.append(E('label','','SLOT '+(i+1)),E('div','ch-val',slotName(i)+(ST.ap===i+1?' ●':'')));
     r.lastChild.style.flex='1';b.style.width='84px';
-    b.onclick=()=>{if(!rxChar){alert('Hubungkan Bluetooth terlebih dahulu!');return}if(!ST.slots[i]||confirm('Timpa preset slot '+(i+1)+'?')){bleWrite('PRE:save:'+(i+1)+'\n');closeModal();}};
+    b.onclick=()=>{if(!rxChar){alert('Hubungkan Bluetooth terlebih dahulu!');return}if(!ST.slots[i]||confirm('Siapkan slot '+(i+1)+'?')){bleWrite('PRE:simpan:'+(i+1)+'\n');closeModal();}};
     r.append(b);w.append(r);
   }
   const c=E('button','gbtn btn-full','TUTUP');c.onclick=closeModal;w.append(c);
@@ -456,7 +339,7 @@ function openSaveModal(){
 async function pump(){if(sending||!rxChar)return;sending=1;while(Object.keys(pend).length>0){const batch=pend;pend={};const body=Object.entries(batch).map(kv=>kv[0]+'='+kv[1]).join('&')+'\n';try{await bleWrite(body);}catch(e){}}sending=0;}
 function put(k,v){P[k]=v;pend[k]=v;pump();gr();}
 
-function sld(p,lb,k,mn,mx,st,fm){
+fungsi sld(p,lb,k,mn,mx,st,fm){
   const r=E('div','row'),i=E('input','hfader'),o=E('output');
   i.type='range';i.min=mn;i.max=mx;i.step=st;
   r.append(E('label','',lb),i,o);
@@ -464,7 +347,7 @@ function sld(p,lb,k,mn,mx,st,fm){
   U.push(()=>{const v=+(P[k]??0);i.value=v;o.textContent=fm(v)});
   p.append(r);
 }
-function lsl(p,lb,k,lo,hf){
+fungsi lsl(p,lb,k,lo,hf){
   lo=lo||20;const LR=Math.log(20000/lo),rd=f=>f>=100?Math.round(f):hf?Math.round(f*2)/2:Math.round(f*10)/10;
   const r=E('div','row'),i=E('input','hfader'),o=E('output');
   i.type='range';i.min=0;i.max=1000;
@@ -473,31 +356,31 @@ function lsl(p,lb,k,lo,hf){
   U.push(()=>{let v=+(P[k]??1000);i.value=1000*Math.log(v/lo)/LR;o.textContent=fq(v)});
   p.append(r);
 }
-function tog(p,lb,k,c){
+fungsi tog(p,lb,k,c){
   const b=E('button','gbtn '+(c||''),lb);
   const u1=()=>b.classList.toggle('on',Number(P[k]||0)===1);
   b.onclick=()=>{put(k,Number(P[k]||0)===1?0:1);u1()};
   U.push(u1);p.append(b);
 }
-function seg(p,k,o){
-  const bs=o.map((t,i)=>{const b=E('button','gbtn',t);b.onclick=()=>{put(k,i);u1()};p.append(b);return b});
+fungsi seg(p,k,o){
+  const bs = o.map((t, i) => { const b = E('button', 'gbtn', t); b.onclick = () => { put(k, i); u1() }; p.append(b); return b });
   const u1=()=>bs.forEach((b,i)=>b.classList.toggle('on',i===Number(P[k]||0)));
   U.push(u1);
 }
 
-(function vuLoop(){
+(fungsi vuLoop(){
   for(let i=0;i<6;i++){const t=M[i]??-90;if(t>=vCur[i])vCur[i]=t;else vCur[i]=Math.max(-90,vCur[i]-1.2);}
   for(let i=0;i<VU.length;i++)VU[i]();
   requestAnimationFrame(vuLoop);
 })();
-function bq(t,f,Q,g){f=Math.min(Math.max(f,8),21600);const w=2*Math.PI*f/48000,s=Math.sin(w),c=Math.cos(w),al=s/(2*Math.max(0.1,Q));let b0,b1,b2,a0,a1,a2;if(t==0){b0=(1-c)/2;b1=1-c;b2=b0;a0=1+al;a1=-2*c;a2=1-al;}else if(t==1){b0=(1+c)/2;b1=-(1+c);b2=b0;a0=1+al;a1=-2*c;a2=1-al;}else{const A=Math.pow(10,g/40);b0=1+al*A;b1=-2*c;b2=1-al*A;a0=1+al/A;a1=-2*c;a2=1-al/A;}return new Array(b0/a0,b1/a0,b2/a0,a1/a0,a2/a0);}
-function mag(q,f){const w=2*Math.PI*f/48000,c1=Math.cos(w),s1=Math.sin(w),c2=Math.cos(2*w),s2=Math.sin(2*w),nr=q[0]+q[1]*c1+q[2]*c2,ni=-(q[1]*s1+q[2]*s2),dr=1+q[3]*c1+q[4]*c2,di=-(q[3]*s1+q[4]*s2);return Math.sqrt((nr*nr+ni*ni)/(dr*dr+di*di)+1e-12)}
-function xoQ(k,x){const on=+P[k+x+'.on'],ty=Math.min(2,Math.max(0,+(P[k+x+'.type']||0))),sl=Math.min(2,Math.max(0,+(P[k+x+'.slope']??1))),f=+(P[k+x+'.f']||1000),t=x=='lp'?0:1;if(!on)return new Array();if(ty==0){if(sl==0)return new Array(bq(t,f,.5,0));const q=BW[sl==1?0:1];return q.concat(q).map(z=>bq(t,f,z,0))}return(ty==1?BW:BE)[sl].map(z=>bq(t,f,z,0))}
-function xoFn(k){const s=xoQ(k,'hp').concat(xoQ(k,'lp'));return f=>s.reduce((m,q)=>m*mag(q,f),1)}
-function peqFn(k){const s=new Array();for(let b=0;b<9;b++){const p=k+'p'+b+'.';if(+P[p+'en']&&Math.abs(+(P[p+'g']||0))>=.05)s.push(bq(2,pfx(p),+(P[p+'q']||1.4),+(P[p+'g']||0)))}return f=>s.reduce((m,q)=>m*mag(q,f),1)}
-function peqPts(k){const a=new Array();for(let b=0;b<9;b++){const p=k+'p'+b+'.';if(+P[p+'en'])a.push({f:pfx(p),g:+(P[p+'g']||0),c:BC[b],s:b==bd})}return a}
+fungsi bq(t,f,Q,g){f=Math.min(Math.max(f,8),21600);konstanta w=2*Math.PI*f/48000,s=Math.sin(w),c=Math.cos(w),al=s/(2*Math.max(0.1,Q));misalkan b0,b1,b2,a0,a1,a2;jika(t==0){b0=(1-c)/2;b1=1-c;b2=b0;a0=1+al;a1=-2*c;a2=1-al;}else jika(t==1){b0=(1+c)/2;b1=-(1+c);b2=b0;a0=1+al;a1=-2*c;a2=1-al;}else{konstanta A=Math.pow(10,g/40);b0=1+al*A;b1=-2*c;b2=1-al*A;a0=1+al/A;a1=-2*c;a2=1-al/A;}return new Array(b0/a0,b1/a0,b2/a0,a1/a0,a2/a0);}
+fungsi mag(q,f){const w=2*Matematika.PI*f/48000,c1=Matematika.cos(w),s1=Matematika.sin(w),c2=Matematika.cos(2*w),s2=Matematika.sin(2*w),nr=q[ 0]+q[1]*c1+q[2]*c2,ni=-(q[1]*s1+q[2]*s2),dr=1+q[3]*c1+q[4]*c2,di=-(q[3]*s1+q[4]*s2);kembali Matematika.sqrt((nr*nr+ni*ni)/(dr*dr+di*di)+1e-12)}
+fungsi xoQ(k,x){konstanta on=+P[k+x+'.on'],ty=Math.min(2,Math.max(0,+(P[k+x+'.type']||0))),sl=Math.min(2,Math.max(0,+(P[k+x+'.slope']??1))),f=+(P[k+x+'.f']||1000),t=x=='lp'?0:1;if(!on)return new Array();if(ty==0){if(sl==0)return new Array(bq(t,f,.5,0));konstanta q=BW[sl==1?0:1];return q.concat(q).map(z=>bq(t,f,z,0))}return(ty==1?BW:BE)[sl].map(z=>bq(t,f,z,0))}
+fungsi xoFn(k){konstanta s=xoQ(k,'hp').concat(xoQ(k,'lp'));return f=>s.reduce((m,q)=>m*mag(q,f),1)}
+fungsi peqFn(k){konstanta s=new Array();for(let b=0;b<9;b++){konstanta p=k+'p'+b+'.';if(+P[p+'en']&&Math.abs(+(P[p+'g']||0))>=.05)s.push(bq(2,pfx(p),+(P[p+'q']||1.4),+(P[p+'g']||0)))}return f=>s.reduce((m,q)=>m*mag(q,f),1)}
+fungsi peqPts(k){konstanta a=new Array();for(let b=0;b<9;b++){konstanta p=k+'p'+b+'.';if(+P[p+'en'])a.push({f:pfx(p),g:+(P[p+'g']||0),c:BC[b],s:b==bd})}return a}
 
-function plotMultiXo(cv){
+fungsi plotMultiXo(cv){
   const x=cv.getContext('2d'),W=cv.width=cv.clientWidth*2,H=cv.height=cv.clientHeight*2;
   x.fillStyle='#111317';x.fillRect(0,0,W,H);
   const X=f=>Math.log(f/20)/Math.log(1000)*(W-24)+18,Y=d=>(6-Math.min(6,Math.max(-36,d)))/42*(H-24)+8;
@@ -519,7 +402,7 @@ function plotMultiXo(cv){
   if(!rxChar){x.fillStyle='#ffb057';x.font='bold 22px sans-serif';x.fillText('Belum terhubung',24,30);}
 }
 
-function plot(cv,fn,lo,hi,pts,col){
+fungsi plot(cv,fn,lo,hi,pts,col){
   const x=cv.getContext('2d'),W=cv.width=cv.clientWidth*2,H=cv.height=cv.clientHeight*2;
   x.fillStyle='#111317';x.fillRect(0,0,W,H);
   const X=f=>Math.log(f/20)/Math.log(1000)*(W-1),Y=d=>(hi-Math.min(hi,Math.max(lo,d)))/(hi-lo)*(H-8)+4;
@@ -529,10 +412,10 @@ function plot(cv,fn,lo,hi,pts,col){
   x.strokeStyle=col;x.lineWidth=3.5;x.beginPath();
   for(let i=0;i<W;i+=3){const f=20*Math.pow(1000,i/(W-1)),y=Y(20*Math.log10(fn(f)));i?x.lineTo(i,y):x.moveTo(i,y)}
   x.stroke();
-  pts.forEach(p=>{x.fillStyle=p.c;x.beginPath();x.arc(X(p.f),Y(p.g),p.s?11:7,0,7);x.fill()});
+  pts.forEach(p=>{x.fillStyle=pc;x.beginPath();x.arc(X(pf),Y(pg),ps?11:7,0,7);x.fill()});
 }
 
-function plotDyn(cv,k,isLim,out,chIdx){
+fungsi plotDyn(cv,k,isLim,out,chIdx){
   const x=cv.getContext('2d'),W=cv.width=cv.clientWidth*2,H=cv.height=cv.clientHeight*2;
   x.fillStyle='#111317';x.fillRect(0,0,W,H);
   const X=d=>((d+90)/90)*(W-24)+16,Y=d=>H-16-((d+90)/90)*(H-24);
@@ -543,8 +426,8 @@ function plotDyn(cv,k,isLim,out,chIdx){
   x.strokeStyle=on?(isLim?'#25c26e':'#ff9800'):'#5c6b7e';x.lineWidth=4;x.beginPath();
   for(let d=-90;d<=0;d+=1){
     let o=d;
-    if(on){
-      if(isLim){const ov=d-thr;let gr=0;if(knee>.1&&ov>-knee*.5&&ov<knee*.5){const z=ov+knee*.5;gr=((1/rat)-1)*(z*z)/(2*knee)}else if(ov>=knee*.5){gr=((1/rat)-1)*ov}o=d+gr+mk}
+    jika(on){
+      jika(isLim){konstanta ov=d-thr;let gr=0;jika(knee>.1&&ov>-knee*.5&&ov<knee*.5){konstanta z=ov+knee*.5;gr=((1/rat)-1)*(z*z)/(2*knee)}else jika(ov>=knee*.5){gr=((1/rat)-1)*ov}o=d+gr+mk}
       else if(d<thr){o=thr+(d-thr)*4}
     }
     o=Math.min(0,Math.max(-90,o));d==-90?x.moveTo(X(d),Y(o)):x.lineTo(X(d),Y(o));
@@ -552,10 +435,10 @@ function plotDyn(cv,k,isLim,out,chIdx){
   x.stroke();
   x.strokeStyle='#e5393588';x.lineWidth=2;x.beginPath();x.moveTo(X(thr),8);x.lineTo(X(thr),H-16);x.stroke();
   const lv=Math.min(0,Math.max(-90,M[chIdx]||-90));
-  if(lv>-89){
+  jika(lv>-89){
     let lo=lv;
-    if(on){
-      if(isLim){const ov=lv-thr;let gr=0;if(knee>.1&&ov>-knee*.5&&ov<knee*.5){const z=ov+knee*.5;gr=((1/rat)-1)*(z*z)/(2*knee)}else if(ov>=knee*.5){gr=((1/rat)-1)*ov}lo=lv+gr+mk}
+    jika(on){
+      jika(isLim){konstanta ov=lv-thr;let gr=0;jika(knee>.1&&ov>-knee*.5&&ov<knee*.5){konstanta z=ov+knee*.5;gr=((1/rat)-1)*(z*z)/(2*knee)}else jika(ov>=knee*.5){gr=((1/rat)-1)*ov}lo=lv+gr+mk}
       else if(lv<thr){lo=thr+(lv-thr)*4}
     }
     lo=Math.min(0,Math.max(-90,lo));
@@ -564,9 +447,9 @@ function plotDyn(cv,k,isLim,out,chIdx){
   x.fillStyle='#ffb057';x.font='bold 20px sans-serif';x.fillText('THR '+thr+'dB',X(thr)+6,26);
 }
 
-function mix(m){
+fungsi mix(m){
   const fb=E('div','fbank');
-  const names=new Array('IN A','IN B','OUT 1','OUT 2','OUT 3','OUT 4');
+  const names = new Array('IN A', 'IN B', 'OUT 1', 'OUT 2', 'OUT 3', 'OUT 4');
   const grMap=new Array(4,5,0,1,2,3);
 
   names.forEach((nm,idx)=>{
@@ -584,8 +467,8 @@ function mix(m){
       const pct=v<=-50?0:Math.min(100,Math.max(0,(v+50)*2));
       vuBar.style.height=pct+'%';
       const gIdx=grMap[idx];
-      const limGr=(D.l&&D.l[gIdx])?+D.l[gIdx]:0;
-      const gateGr=(D.t&&D.t[gIdx])?+D.t[gIdx]:0;
+      const limGr=(Dl&&D.l[gIdx])?+Dl[gIdx]:0;
+      const gateGr=(Dt&&D.t[gIdx])?+Dt[gIdx]:0;
       const maxGr=Math.max(limGr,gateGr);
       const grPct=maxGr<=0.1?0:Math.min(100,(maxGr/24)*100);
       grBar.style.height=grPct+'%';
@@ -593,7 +476,7 @@ function mix(m){
     });
 
     const sl=E('input','vfader');sl.type='range';sl.min=-12;sl.max=12;sl.step=0.5;
-    const gv=E('div','gval','0.0');gv.title='Ketuk untuk reset 0 dB';
+    const gv=E('div','gval','0.0');gv.title='Ketuk untuk mereset 0 dB';
     sl.oninput=()=>{put(k+'gain',+sl.value);gv.textContent=(+sl.value>0?'+':'')+(+sl.value).toFixed(1);};
     gv.onclick=()=>{put(k+'gain',0);sl.value=0;gv.textContent='0.0';};
     U.push(()=>{const v=+(P[k+'gain']??0);sl.value=v;gv.textContent=(v>0?'+':'')+v.toFixed(1);});
@@ -616,8 +499,8 @@ function mix(m){
   });
   m.append(fb);
 
-  // ---- MASTER OUTPUT ----
-  const mc=E('div','card','<div class="ctitle">MASTER OUTPUT<span class="ch-val" id="mval">0 dB</span></div>');
+  // ---- OUTPUT UTAMA ----
+  const mc=E('div','card','<div class="ctitle">OUTPUT UTAMA<span class="ch-val" id="mval">0 dB</span></div>');
   const mval=mc.querySelector('#mval');
   const mrow=E('div','hslider-row'),mb1=E('button','step-btn','<'),mb2=E('button','step-btn','>'),ms=E('input','hfader');
   ms.type='range';ms.min=-60;ms.max=0;ms.step=1;
@@ -650,32 +533,32 @@ function mix(m){
   // ---- ALUR SINYAL (dapat diketuk) ----
   const rtCard=E('div','card','<div class="ctitle">ALUR SINYAL<span class="note">ketuk kotak untuk membuka fitur</span></div>');
   const IN_BOX=new Array(new Array('lbl','',6,18),new Array('mute','Mute',28,28),new Array('gain','GAIN',60,28),new Array('gate','GATE',92,28),new Array('comp','COMP',124,28),new Array('peq','PEQ',156,28));
-  const OUT_BOX=new Array(new Array('xo','XO',0,24),new Array('dly','DLY',26,24),new Array('peq','PEQ',52,24),new Array('lim','LIM',78,24),new Array('gain','GAIN',104,28),new Array('mute','Mute',134,28),new Array('num','',164,16));
+  const OUT_BOX = new Array(new Array('xo', 'XO', 0, 24), new Array('dly', 'DLY', 26, 24), new Array('peq', 'PEQ', 52, 24), new Array('lim', 'LIM', 78, 24), new Array('gain', 'GAIN', 104, 28), new Array('mute', 'Mute', 134, 28), new Array('num', '', 164, 16));
   let svg='<svg class="rt-svg rt2" viewBox="0 0 420 150"><path id="rtLines" fill="none" stroke="#ff5252" stroke-width="1.6"/>';
   const boxes=(arr,c,x0,y,h)=>{
     let o='<g transform="translate('+x0+','+y+')">';
     arr.forEach(b=>{
       const lab=b[0]==='lbl'?(c===0?'A':'B'):(b[0]==='num'?String(c-1):b[1]);
-      o+='<g class="rb'+(b[0]==='lbl'||b[0]==='num'?' lbl':'')+'" data-a="'+b[0]+'" data-c="'+c+'"><rect x="'+b[2]+'" y="0" width="'+b[3]+'" height="'+h+'" rx="3"/><text x="'+(b[2]+b[3]/2)+'" y="'+(h/2+3)+'">'+lab+'</text></g>';
+      o+='<g class="rb'+(b[0]==='lbl'||b[0]==='num'?' lbl':'')+'" data-a="'+b[0]+'" data-c="'+c+'"><rect x="'+b[2]+'" y="0" width="'+b[3]+'" height="'+h+'" rx="3text x="'+(b[2]+b[3]/2)+'" y="'+(h/2+3)+'">'+lab+'</text></g>';
     });
     return o+'</g>';
   };
   svg+=boxes(IN_BOX,0,0,26,22)+boxes(IN_BOX,1,0,98,22);
   for(let o=0;o<4;o++)svg+=boxes(OUT_BOX,o+2,228,4+38*o,22);
-  svg+='</svg>';
+  svg++'</svg>';
   rtCard.insertAdjacentHTML('beforeend',svg);
   const svgEl=rtCard.querySelector('svg');
   const stateOf=(c,a)=>{
     const k=K(c),on=n=>Number(P[k+n]||0)===1;
-    if(a==='lbl'||a==='num')return'';
-    if(a==='mute')return on('mute')?'mt':'';
-    if(a==='gain')return +(P[k+'gain']||0)!==0?'on':'';
-    if(a==='gate')return on('gate.on')?'on':'';
-    if(a==='comp'||a==='lim')return on('lim.on')?'on':'';
-    if(a==='peq'){for(let b=0;b<9;b++)if(on('p'+b+'.en'))return'on';return'';}
-    if(a==='xo')return(on('hp.on')||on('lp.on'))?'on':'';
-    if(a==='dly')return +(P[k+'dly']||0)>0?'on':'';
-    return'';
+    jika(a==='lbl'||a==='num')return'';
+    jika(a==='mute')return on('mute')?'mt':'';
+    jika(a==='gain')return +(P[k+'gain']||0)!==0?'on':'';
+    jika (a==='gate') kembalikan pada ('gate.on') ? 'on' : '';
+    jika(a==='comp'||a==='lim')return on('lim.on')?'on':'';
+    jika(a==='peq'){untuk(biarkan b=0;b<9;b++)jika(pada('p'+b+'.en'))kembalikan'pada';kembalikan'';}
+    jika(a==='xo')return(on('hp.on')||on('lp.on'))?'on':'';
+    jika(a==='dly')return +(P[k+'dly']||0)>0?'on':'';
+    kembali'';
   };
   const paint=()=>{
     svgEl.querySelectorAll('.rb').forEach(g=>{
@@ -685,33 +568,33 @@ function mix(m){
     const ys=new Array(15,53,91,129);let d='';
     for(let o=0;o<4;o++){
       const src=Number(P['o'+(o+1)+'.src']||0);
-      if(src===0||src===2)d+='M190,37 C210,37 210,'+ys[o]+' 226,'+ys[o]+' ';
-      if(src===1||src===2)d+='M190,109 C210,109 210,'+ys[o]+' 226,'+ys[o]+' ';
+      jika(src===0||src===2)d+='M190,37 C210,37 210,'+ys[o]+' 226,'+ys[o]+' ';
+      jika(src===1||src===2)d+='M190,109 C210,109 210,'+ys[o]+' 226,'+ys[o]+' ';
     }
     const p=svgEl.querySelector('#rtLines');if(p)p.setAttribute('d',d);
   };
   svgEl.addEventListener('click',e=>{
     const g=e.target.closest('.rb');if(!g)return;
     const a=g.dataset.a,c=+g.dataset.c,k=K(c);
-    if(a==='mute'){put(k+'mute',Number(P[k+'mute']||0)===1?0:1);upd();gr();return;}
-    if(c<2){
-      if(a==='lbl'||a==='gain')return jump(c,0,'in'+c);
-      if(a==='gate')return jump(c,0,'in'+c+'-gate');
-      if(a==='comp')return jump(c,0,'in'+c+'-lim');
-      if(a==='peq')return jump(c,3);
+    jika(a==='mute'){put(k+'mute',Number(P[k+'mute']||0)===1?0:1);upd();gr();return;}
+    jika(c<2){
+      jika(a==='lbl'||a==='gain')return jump(c,0,'in'+c);
+      jika(a==='gate')return jump(c,0,'in'+c+'-gate');
+      jika(a==='comp')return jump(c,0,'in'+c+'-lim');
+      jika(a==='peq')kembalikan lompat(c,3);
     }else{
-      if(a==='xo')return jump(c,2);
-      if(a==='dly')return jump(c,4);
-      if(a==='peq')return jump(c,3);
-      if(a==='lim')return jump(c,4,'out'+c+'-lim');
+      jika(a==='xo')kembalikan lompat(c,2);
+      jika(a==='dly')return jump(c,4);
+      jika(a==='peq')kembalikan lompat(c,3);
+      jika(a==='lim')return jump(c,4,'out'+c+'-lim');
       return jump(c,1,'out'+c);
     }
   });
-  U.push(paint);GR.push(paint);
+  U.push(paint); GR.push(paint);
   m.append(rtCard);
 
-  // ---- MATRIX ROUTING ----
-  const mx=E('div','card','<div class="ctitle">MATRIX ROUTING</div>');
+  // ---- PERUTEAN MATRIKS ----
+  const mx=E('div','card','<div class="ctitle">PERUTEAN MATRIKS</div>');
   for(let o=1;o<=4;o++){
     const r=E('div','srow'),g=E('div','btn-grid4');g.style.gridTemplateColumns='repeat(3,1fr)';
     seg(g,'o'+o+'.src',new Array('IN A','IN B','A+B'));
@@ -732,21 +615,21 @@ function mix(m){
   GR.push(()=>plotMultiXo(cv));
   m.append(xoCard);
 }
-function chan(m){
+fungsi chan(m){
   const stabs=E('div','subtabs');
-  new Array('INPUT','OUTPUT','CROSSOVER','PEQ','DLY / DYN').forEach((n,i)=>{
+  array baru ('INPUT','OUTPUT','CROSSOVER','PEQ','DLY / DYN').forEach((n,i)=>{
     const b=E('button',i===subTab?'on':'',n);
     b.onclick=()=>{
       subTab=i;
-      if(i===0&&ch>1)ch=0;
-      if(i>0&&ch<2)ch=2;
+      jika(i===0&&ch>1)ch=0;
+      jika(i>0&&ch<2)ch=2;
       go(1);
     };
     stabs.append(b);
   });
   m.append(stabs);
 
-  if(subTab===0){
+  jika(subTab===0){
     new Array(0,1).forEach(idx=>{
       const k='i'+idx+'.',j=4+idx;
       const c=E('div','card');
@@ -767,7 +650,7 @@ function chan(m){
       srow.append(bMin,sl,bMax);
 
       const g3=E('div','btn-grid4');g3.style.gridTemplateColumns='repeat(3,1fr)';
-      tog(g3,'MUTE',k+'mute','red');
+      tog(g3,'BISU',k+'bisukan','merah');
       tog(g3,'Ø FASE',k+'inv');
       const bPeq=E('button','gbtn','ATUR PEQ');bPeq.onclick=()=>{ch=idx;subTab=3;go(1);};
       g3.append(bPeq);
@@ -788,21 +671,21 @@ function chan(m){
         PF.push(()=>{sp.textContent=D[a]?'GR '+(+D[a][j]||0).toFixed(1)+' dB':'';drawD();});
         const gOn=E('div','btn-grid4');gOn.style.gridTemplateColumns='1fr';tog(gOn,'ON',kk+'on');c.append(gOn);
         sld(c,'THRESH',kk+'thr',g?-60:-90,g?0:-20,g?.5:1,v=>v+' dB');
-        if(g){
+        jika(g){
           sld(c,'RATIO',kk+'rat',1,20,.5,v=>v+':1');
           sld(c,'KNEE',kk+'knee',0,12,1,v=>v+' dB');
           sld(c,'MAKEUP',kk+'mk',0,18,.5,v=>v+' dB');
         }
-        sld(c,'ATTACK',kk+'att',.1,100,.1,v=>v.toFixed(1)+' ms');
+        sld(c,'SERANGAN',kk+'att',.1,100,.1,v=>v.toFixed(1)+' ms');
         sld(c,'RELEASE',kk+'rel',10,2000,5,v=>v+' ms');
       });
 
       m.append(c);
     });
-    return;
+    kembali;
   }
 
-  if(subTab===1){
+  jika(subTab===1){
     new Array(2,3,4,5).forEach(idx=>{
       const k='o'+(idx-1)+'.';
       const c=E('div','card');
@@ -826,7 +709,7 @@ function chan(m){
       srow.append(bMin,sl,bMax);
 
       const g4=E('div','btn-grid4');
-      tog(g4,'MUTE',k+'mute','red');
+      tog(g4,'BISU',k+'bisukan','merah');
       tog(g4,'Ø FASE',k+'inv');
       const bXo=E('button','gbtn','X-OVER');bXo.onclick=()=>{ch=idx;subTab=2;go(1);};
       const bPeq=E('button','gbtn','PEQ');bPeq.onclick=()=>{ch=idx;subTab=3;go(1);};
@@ -835,12 +718,12 @@ function chan(m){
       c.append(hdr,vu,srcRow,srow,g4);
       m.append(c);
     });
-    return;
+    kembali;
   }
 
   const chSel=E('div','btn-grid4');chSel.style.gridTemplateColumns=subTab===3?'repeat(6,1fr)':'repeat(4,1fr)';
   chSel.style.marginBottom='8px';
-  const list=subTab===3?new Array('IN A','IN B','OUT 1','OUT 2','OUT 3','OUT 4'):new Array('OUT 1','OUT 2','OUT 3','OUT 4');
+  const list = subTab === 3 ? new Array('IN A', 'IN B', 'OUT 1', 'OUT 2', 'OUT 3', 'OUT 4') : new Array('OUT 1', 'OUT 2', 'OUT 3', 'OUT 4');
   list.forEach((n,i)=>{
     const target=subTab===3?i:i+2;
     const b=E('button','gbtn'+(ch===target?' on':''),n);
@@ -850,11 +733,11 @@ function chan(m){
   m.append(chSel);
   const k=K(ch);
 
-  if(subTab===2){
+  jika(subTab===2){
     const c=E('div','card','<div class="ctitle">CROSSOVER — OUT '+(ch-1)+'</div>');
     const cv=E('canvas');c.append(cv);
     GR.push(()=>plot(cv,xoFn(k),-36,6,new Array(),OUT_COLS[ch-2]));
-    new Array(new Array('hp','HPF'),new Array('lp','LPF')).forEach(item=>{
+    array baru (array baru ('hp','HPF'), array baru ('lp','LPF')).forEach(item=>{
       const x=item[0],n=item[1],kk=k+x+'.';
       c.append(E('div','ctitle',n+' FILTER'));
       const g1=E('div','btn-grid4');tog(g1,'ON',kk+'on');seg(g1,kk+'type',new Array('Linkw-R','Butter','Bessel'));c.append(g1);
@@ -864,8 +747,8 @@ function chan(m){
     m.append(c);
   }
 
-  if(subTab===3){
-    const labelCh=ch<2?('IN '+(ch===0?'A':'B')):('OUT '+(ch-1));
+  jika(subTab===3){
+    const labelCh=ch<2?('MASUK '+(ch===0?'A':'B')):('KELUAR '+(ch-1));
     const c=E('div','card','<div class="ctitle">PEQ 9 BAND — '+labelCh+'</div>');
     const cv=E('canvas');c.append(cv);
     GR.push(()=>plot(cv,peqFn(k),-15,15,peqPts(k),'#ff9800'));
@@ -885,15 +768,15 @@ function chan(m){
     m.append(c);
   }
 
-  if(subTab===4){
+  jika(subTab===4){
     const o=ch-2;
-    const c=E('div','card','<div class="ctitle">DELAY ALIGNMENT — OUT '+(ch-1)+'</div>');
-    sld(c,'DELAY',k+'dly',0,300,.1,v=>v.toFixed(1)+' ms');
+    const c=E('div','card','<div class="ctitle">PENYELARASAN TUNDA — KELUAR '+(ch-1)+'</div>');
+    sld(c,'TUNDA',k+'dly',0,300,.1,v=>v.toFixed(1)+' ms');
     const cm=E('div','ch-val');cm.style.marginTop='6px';c.append(cm);
     U.push(()=>{const d=+(P[k+'dly']??0);cm.textContent='Jarak Akustik: '+(d*34.3).toFixed(1)+' cm';});
     m.append(c);
 
-    new Array(new Array('LIMITER','lim.','l'),new Array('GATE','gate.','t')).forEach(item=>{
+    array baru (array baru ('LIMITER','lim.','l'), array baru ('GATE','gate.','t')).forEach(item=>{
       const n=item[0],q=item[1],a=item[2];
       const g=q=='lim.',kk=k+q,sp=E('span','ch-val');
       const c2=E('div','card','<div class="ctitle">'+n+' — OUT '+(ch-1)+'</div>');c2.id='out'+ch+'-'+(g?'lim':'gate');
@@ -904,33 +787,33 @@ function chan(m){
       PF.push(()=>{sp.textContent=D[a]?'GR '+(+D[a][o]||0).toFixed(1)+' dB':'';drawD();});
       const gOn=E('div','btn-grid4');gOn.style.gridTemplateColumns='1fr';tog(gOn,'ON',kk+'on');c2.append(gOn);
       sld(c2,'THRESH',kk+'thr',g?-40:-90,g?0:-20,g?.5:1,v=>v+' dB');
-      if(g)sld(c2,'RATIO',kk+'rat',1,20,.5,v=>v+':1');
-      sld(c2,'ATTACK',kk+'att',.1,100,.1,v=>v.toFixed(1)+' ms');
+      jika(g)sld(c2,'RATIO',kk+'rat',1,20,.5,v=>v+':1');
+      sld(c2,'SERANGAN',kk+'att',.1,100,.1,v=>v.toFixed(1)+' ms');
       sld(c2,'RELEASE',kk+'rel',10,2000,5,v=>v+' ms');
       m.append(c2);
     });
   }
 }
-function sig(m){
+fungsi sig(m){
   setRta(true);
-  let c=E('div','card','<div class="ctitle">TEST SIGNAL GENERATOR</div>');
+  let c=E('div','card','<div class="ctitle">GENERATOR SINYAL UJI</div>');
   const g=E('div','btn-grid4');g.style.gridTemplateColumns='repeat(3,1fr)';
   seg(g,'gen',new Array('OFF','WHITE','PINK'));c.append(g);
   sld(c,'LEVEL','genl',-60,0,1,v=>v+' dB');
   const tr=E('div','srow');tr.append(E('label','','TIMER'));
   const tg=E('div','btn-grid4');tg.style.gridTemplateColumns='repeat(4,1fr)';
-  const tmap=new Array(new Array('NONSTOP',0),new Array('30 dtk',30),new Array('60 dtk',60),new Array('5 mnt',300));
-  const tb=tmap.map(t=>{const b=E('button','gbtn',t[0]);b.onclick=()=>{ST.gt=t[1];sysSend('gtimer',t[1]);upd();};tg.append(b);return b;});
+  const tmap = new Array(new Array('NONSTOP', 0), new Array('30 dtk', 30), new Array('60 dtk', 60), new Array('5 mnt', 300));
+  const tb = tmap.map(t => { const b = E('button', 'gbtn', t[0]); b.onclick = () => { ST.gt = t[1]; sysSend('gtimer', t[1]); upd(); }; tg.append(b); return b; });
   U.push(()=>tb.forEach((b,i)=>b.classList.toggle('on',+ST.gt===tmap[i][1])));
   tr.append(tg);c.append(tr);
   c.append(E('div','note','Generator mati otomatis setelah timer habis.'));
   m.append(c);
 
   // ---- RTA ----
-  c=E('div','card','<div class="ctitle">RTA 16 BAND SPECTRUM</div>');
+  c=E('div','card','<div class="ctitle">SPEKTRUM RTA 16 BAND</div>');
   const sr=E('div','srow');sr.append(E('label','','SUMBER'));
   const sg=E('div','btn-grid4');sg.style.gridTemplateColumns='repeat(3,1fr)';
-  const sb=new Array('IN A','IN B','A+B').map((t,i)=>{const b=E('button','gbtn',t);b.onclick=()=>{rtaSrc=i;setRta(true);sb.forEach((x,j)=>x.classList.toggle('on',j===i));};sg.append(b);return b;});
+  const sb = new Array('IN A', 'IN B', 'A+B').map((t, i) => { const b = E('button', 'gbtn', t); b.onclick = () => { rtaSrc = i; setRta(true); sb.forEach((x, j) => x.classList.toggle('on', j === i)); }; sg.append(b); return b; });
   sb.forEach((x,j)=>x.classList.toggle('on',j===rtaSrc));
   sr.append(sg);c.append(sr);
   const cv=E('canvas');cv.style.height='190px';c.append(cv);
@@ -954,17 +837,17 @@ function sig(m){
   };
   PF.push(drawRta);GR.push(drawRta);
 
-  // ---- AUTO EQ ----
+  // ---- EQ Otomatis ----
   c=E('div','card','<div class="ctitle">AUTO EQ (PINK NOISE + MIKROFON)</div>');
-  c.append(E('div','note','1) Pasang mikrofon ukur ke input yang dipilih di atas. 2) Nyalakan pink noise. 3) Ukur 5 detik. 4) Terapkan ke PEQ kanal output.'));
+  c.append(E('div','note','1) Pasang mikrofon ukur ke input yang dipilih di atas. 2) Nyalakan pink noise. 3) Durasi 5 detik. 4) Terapkan ke keluaran saluran PEQ.'));
   const r1=E('div','srow');r1.append(E('label','','TARGET'));
   const og=E('div','btn-grid4');og.style.gridTemplateColumns='repeat(5,1fr)';
-  const ob=new Array('OUT 1','OUT 2','OUT 3','OUT 4','SEMUA').map((t,i)=>{const b=E('button','gbtn',t);b.onclick=()=>{AE.out=i;ob.forEach((x,j)=>x.classList.toggle('on',j===i));};og.append(b);return b;});
+  const ob = new Array('OUT 1', 'OUT 2', 'OUT 3', 'OUT 4', 'SEMUA').map((t, i) => { const b = E('button', 'gbtn', t); b.onclick = () => { AE.out = i; ob.forEach((x, j) => x.classList.toggle('on', j === i)); }; og.append(b); return b; });
   ob.forEach((x,j)=>x.classList.toggle('on',j===AE.out));
   r1.append(og);c.append(r1);
   const r2=E('div','srow');r2.append(E('label','','KURVA'));
   const hg=E('div','btn-grid4');hg.style.gridTemplateColumns='repeat(2,1fr)';
-  const hb=new Array('FLAT','HOUSE -1.5 dB/okt').map((t,i)=>{const b=E('button','gbtn',t);b.onclick=()=>{AE.house=i===1;hb.forEach((x,j)=>x.classList.toggle('on',(j===1)===AE.house));if(AE.raw)aeShow();};hg.append(b);return b;});
+  const hb = new Array('FLAT', 'HOUSE -1.5 dB/okt').map((t, i) => { const b = E('button', 'gbtn', t); b.onclick = () => { AE.house = i === 1; hb.forEach((x, j) => x.classList.toggle('on', (j === 1) === AE.house)); if (AE.raw)aeShow(); }; hg.append(b); return b; });
   hb.forEach((x,j)=>x.classList.toggle('on',(j===1)===AE.house));
   r2.append(hg);c.append(r2);
   const steps=E('div','aestep');
@@ -981,12 +864,12 @@ function sig(m){
   bM.onclick=()=>{
     if(!rxChar){alert('Hubungkan Bluetooth terlebih dahulu!');return}
     if(Number(P['gen']||0)!==2){alert('Nyalakan PINK noise dulu (tombol 1).');return}
-    setRta(true);AE.buf=new Array();AE.collect=true;bM.disabled=true;
+    setRta(true); AE.buf=new Array(); AE.collect=true; bM.disabled=true;
     let t=5;bM.textContent='Ukur '+t+'...';
     const iv=setInterval(()=>{t--;bM.textContent='Ukur '+t+'...';if(t<=0){clearInterval(iv);AE.collect=false;bM.disabled=false;bM.textContent='2. UKUR 5 dtk';aeFinish();}},1000);
   };
   const aeFinish=()=>{
-    if(AE.buf.length<5){msg('DATA KURANG');return;}
+    jika AE.buf.length < 5, pesan ('DATA KURANG'); return; }
     const avg=new Array(16).fill(0);
     for(let i=0;i<16;i++){let p=0;AE.buf.forEach(r=>{p+=Math.pow(10,(r[i]??-90)/10)});avg[i]=10*Math.log10(p/AE.buf.length+1e-12);}
     AE.raw=avg;aeShow();msg('UKUR SELESAI');
@@ -996,14 +879,14 @@ function sig(m){
     const tgt=RTA_F.map(f=>ref+slope*Math.log2(f/1000));
     let e=avg.map((v,i)=>v-tgt[i]);
     e=e.map((v,i)=>.25*e[Math.max(0,i-1)]+.5*v+.25*e[Math.min(15,i+1)]);
-    const cand=new Array();
+    const cand = new Array();
     for(let i=1;i<=14;i++){let gg=-e[i]*0.8;gg=Math.max(-9,Math.min(6,gg));if(Math.abs(gg)>=1)cand.push({i,g:Math.round(gg*2)/2,f:RTA_F[i]});}
-    cand.sort((a,b)=>Math.abs(b.g)-Math.abs(a.g));
-    const pick=cand.slice(0,9).sort((a,b)=>a.f-b.f);
+    cand.sort((a,b)=>Math.abs(bg)-Math.abs(ag));
+    const pick=cand.slice(0,9).sort((a,b)=>af-bf);
     return{tgt,e,pick};
   };
   const aeShow=()=>{
-    if(!AE.raw)return;
+    jika (!AE.raw) kembali;
     AE.res=aeCalc();
     const x=aeCv.getContext('2d'),W=aeCv.width=aeCv.clientWidth*2,H=aeCv.height=aeCv.clientHeight*2;
     x.fillStyle='#111317';x.fillRect(0,0,W,H);
@@ -1013,12 +896,12 @@ function sig(m){
     x.strokeStyle='#ff9800';x.lineWidth=3;x.beginPath();
     AE.res.e.forEach((v,i)=>{i?x.lineTo(X(i),Y(v)):x.moveTo(X(i),Y(v))});x.stroke();
     x.fillStyle='#25c26e';
-    AE.res.pick.forEach(p=>{x.beginPath();x.arc(X(p.i),Y(p.g),7,0,7);x.fill()});
+    AE.res.pick.forEach(p=>{x.beginPath();x.arc(X(pi),Y(pg),7,0,7);x.fill()});
     x.fillStyle='#8b93a1';x.font='18px ui-monospace,monospace';x.fillText('+12',2,18);x.fillText('-12',2,H-4);
-    x.fillText('oranye: selisih terukur (dB) | hijau: koreksi PEQ',W/2-210,H-4);
+    x.fillText('oranye: selisih pengukuran (dB) | hijau: koreksi PEQ',W/2-210,H-4);
     let h='<table class="aetbl"><tr><th>BAND</th><th>FREQ</th><th>GAIN</th><th>Q</th></tr>';
-    AE.res.pick.forEach((p,i)=>{h+='<tr><td>B'+(i+1)+'</td><td>'+fq(p.f)+'</td><td>'+(p.g>0?'+':'')+p.g.toFixed(1)+' dB</td><td>2.0</td></tr>';});
-    if(!AE.res.pick.length)h+='<tr><td colspan="4">Respons sudah cukup rata, tidak perlu koreksi.</td></tr>';
+    AE.res.pick.forEach((p,i)=>{h+='<tr><td>B'+(i+1)+'</td><td>'+fq(pf)+'</td><td>'+(pg>0?'+':'')+pgtoFixed(1)+' dB</td><td>2.0</td></tr>';});
+    if(!AE.res.pick.length)h+='<tr><td colspan="4">Respon sudah cukup rata, tidak perlu koreksi.</td></tr>';
     tblBox.innerHTML=h+'</table>';
   };
   bA.onclick=()=>{
@@ -1029,7 +912,7 @@ function sig(m){
       const k=K(cc);
       for(let b=0;b<9;b++){
         const p=AE.res.pick[b];
-        if(p){put(k+'p'+b+'.fx',p.f);put(k+'p'+b+'.g',p.g);put(k+'p'+b+'.q',2);put(k+'p'+b+'.en',1);}
+        jika(p){put(k+'p'+b+'.fx',pf);put(k+'p'+b+'.g',pg);put(k+'p'+b+'.q',2);put(k+'p'+b+'.en',1);}
         else{put(k+'p'+b+'.g',0);put(k+'p'+b+'.en',0);}
       }
     });
@@ -1042,10 +925,10 @@ function sig(m){
     msg('PEQ DIRESET');upd();gr();
   };
   U.push(()=>{bN.classList.toggle('on',Number(P['gen']||0)===2)});
-  if(AE.raw)aeShow();
+  jika(AE.raw)aeShow();
 }
 
-function sys(m){
+fungsi sys(m){
   let c=E('div','card','<div class="ctitle">PRESET MEMORY<span class="note">● = aktif</span></div>');
   for(let i=0;i<5;i++){
     const r=E('div','row'),st=E('output'),a=E('button','gbtn','Panggil'),n=E('button','gbtn','Nama'),b=E('button','gbtn on','Simpan');
@@ -1055,7 +938,7 @@ function sys(m){
     r.append(lb,st,a,n,b);
     a.onclick=()=>{if(!ST.slots[i]){msg('SLOT KOSONG');return}bleWrite('PRE:load:'+(i+1)+'\n')};
     n.onclick=()=>renameSlot(i);
-    b.onclick=()=>{if(!ST.slots[i]||confirm('Timpa preset slot '+(i+1)+'?'))bleWrite('PRE:save:'+(i+1)+'\n')};
+    b.onclick=()=>{if(!ST.slots[i]||confirm('Slot preset Timpa '+(i+1)+'?'))bleWrite('PRE:save:'+(i+1)+'\n')};
     c.append(r);
     U.push(()=>{st.textContent=ST.slots[i]?(slotName(i)+(ST.ap===i+1?' ●':'')):'KOSONG';st.style.color=ST.slots[i]?'#25c26e':'#8b93a1';});
   }
@@ -1064,7 +947,7 @@ function sys(m){
   c.append(bR);
   m.append(c);
 
-  c=E('div','card','<div class="ctitle">MASTER &amp; LAYAR LCD</div>');
+  c=E('div','card','<div class="ctitle">MASTER & LAYAR LCD</div>');
   const mkS=(lb,key,mn,mx,fm)=>{
     const r=E('div','row'),i=E('input','hfader'),o=E('output');
     i.type='range';i.min=mn;i.max=mx;i.step=1;
@@ -1087,7 +970,7 @@ function sys(m){
   const diag=()=>{
     const on=!!rxChar;
     sCpu.textContent=on&&D.cpu!=null?(+D.cpu).toFixed(0)+' %':'-';sCpu.className=on&&D.cpu>80?'bad':'';
-    sTmp.textContent=on&&D.tc!=null?(+D.tc).toFixed(0)+' °C':'-';sTmp.className=on&&D.tc>75?'bad':'';
+    sTmp.textContent=on&&D.tc!=null?(+D.tc).toFixed(0)+' °C':'-';sTmp.className=on&&D.tc>75?'buruk':'';
     sFw.textContent='v'+(ST.fw||'-');
     sPs.textContent=on?(ST.ps?'OK':'TIDAK ADA'):'-';sPs.className=on?(ST.ps?'ok':'bad'):'';
     sBle.textContent=on?'TERHUBUNG':'OFFLINE';sBle.className=on?'ok':'bad';
@@ -1133,7 +1016,7 @@ function sys(m){
   let rgbBuf=null,curImg=null,cropMode=true,imgZoom=1.0,panX=0,panY=0,dragStart=null;
 
   const renderLogoPreview=()=>{
-    if(!curImg)return;
+    jika (!curImg) kembali;
     pctx.fillStyle='#000';pctx.fillRect(0,0,320,240);
     const baseSc=cropMode?Math.max(320/curImg.width,240/curImg.height):Math.min(320/curImg.width,240/curImg.height);
     const sc=baseSc*imgZoom;
@@ -1149,7 +1032,7 @@ function sys(m){
 
   const getPt=e=>e.touches?{x:e.touches[0].clientX,y:e.touches[0].clientY}:{x:e.clientX,y:e.clientY};
   const onDown=e=>{if(!curImg)return;dragStart=getPt(e);};
-  const onMove=e=>{if(!dragStart||!curImg)return;e.preventDefault();const p=getPt(e);panX+=(p.x-dragStart.x);panY+=(p.y-dragStart.y);dragStart=p;renderLogoPreview();};
+  const onMove=e=>{if(!dragStart||!curImg)return;e.preventDefault();const p=getPt(e);panX+=(px-dragStart.x);panY+=(py-dragStart.y);dragStart=p;renderLogoPreview();};
   const onUp=()=>{dragStart=null;};
   pv.addEventListener('mousedown',onDown);window.addEventListener('mousemove',onMove);window.addEventListener('mouseup',onUp);
   pv.addEventListener('touchstart',onDown,{passive:false});pv.addEventListener('touchmove',onMove,{passive:false});pv.addEventListener('touchend',onUp);
@@ -1169,7 +1052,7 @@ function sys(m){
   bUp.onclick=async()=>{
     if(!rxChar){alert('Hubungkan Bluetooth terlebih dahulu!');return}
     if(!rgbBuf){alert('Pilih gambar terlebih dahulu!');return}
-    if(isUploadingLogo)return;
+    jika (isUploadingLogo) kembali;
 
     isUploadingLogo=true;
     bUp.disabled=true;
@@ -1178,23 +1061,23 @@ function sys(m){
 
     // 4096 byte per paket (hanya 38 paket untuk 320x240 HD)
     const total=rgbBuf.length,chunk=4096;
-    try{
+    coba{
       for(let off=0,idx=0;off<total;off+=chunk,idx++){
         const slice=rgbBuf.subarray(off,off+chunk);
         let hex='';
-        for(let b of slice)hex+=b.toString(16).padStart(2,'0');
+        untuk (misalkan b dari slice) hex+=b.toString(16).padStart(2,'0');
         
         const isLast=(off+chunk>=total);
         const m=idx==0?'0':(isLast?'end':'1');
         bUp.textContent='Kirim '+Math.round(((off+slice.length)/total)*100)+'%';
 
-        if(!isLast){
+        jika (!isLast) {
           const ackP=new Promise(res=>{
             const t=setTimeout(()=>{logoAck=null;res();},800);
             logoAck=()=>{clearTimeout(t);res();};
           });
           await bleWriteLogo('LOGO:'+m+':'+hex+'\n');
-          await ackP;
+          tunggu pengakuan;
         }else{
           await bleWriteLogo('LOGO:'+m+':'+hex+'\n');
         }
@@ -1217,15 +1100,15 @@ function sys(m){
 }
 
 const V=new Array(mix,chan,sig,sys);
-function go(t){
+fungsi go(t){
   const y=scrollY,prev=tab;if(t!=null)tab=t;
-  if(prev===2&&tab!==2)setRta(false);
+  jika (prev===2 && tab !== 2) setRta(false);
   U=new Array();PF=new Array();GR=new Array();VU=new Array();
   $('#v').innerHTML='';
   V[tab]($('#v'));
   document.querySelectorAll('#nv button').forEach((b,i)=>b.classList.toggle('on',i===tab));
   upd();gr();
-  if(scrollTarget){
+  jika(scrollTarget){
     const el=document.getElementById(scrollTarget);scrollTarget=null;
     if(el){el.scrollIntoView({block:'start'});window.scrollBy(0,-52);return;}
   }
@@ -1233,6 +1116,109 @@ function go(t){
 }
 document.querySelectorAll('#nv button').forEach((b,i)=>{b.onclick=()=>{go(i);scrollTo(0,0);}});
 go(0);
+</script>
+      <style>
+.sp-logo{animation:impPulse 2.4s infinite ease-in-out!important}
+@keyframes impPulse{0%,100%{transform:scale(0.96);filter:drop-shadow(0 8px 20px #000a)}50%{transform:scale(1.04);filter:drop-shadow(0 0 26px rgba(255,140,26,0.55))}}
+</style>
+
+<script>
+// === JEMBATAN BLUETOOTH ANDROID APK ===
+(function(){
+  if(!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform())) return;
+  const { BluetoothLe } = window.Capacitor.Plugins;
+  const toHex = u8 => Array.from(u8).map(b => b.toString(16).padStart(2,'0')).join('');
+
+  Object.defineProperty(navigator, 'bluetooth', {
+    configurable: true,
+    value: {
+      requestDevice: async (options) => {
+        await BluetoothLe.initialize({ androidNeverForLocation: false });
+        try { const st = await BluetoothLe.isEnabled(); if (!st.value) await BluetoothLe.enable(); } catch (e) {}
+        const svc = options.filters[0].services[0];
+        const dev = await BluetoothLe.requestDevice({ services: [svc] });
+        const listeners = {};
+        return {
+          id: dev.deviceId,
+          name: dev.name,
+          addEventListener: (ev, cb) => { listeners[ev] = cb; },
+          gatt: {
+            connected: false,
+            disconnect: async function() {
+              await BluetoothLe.disconnect({ deviceId: dev.deviceId });
+              this.connected = false;
+              if (listeners['gattserverdisconnected']) listeners['gattserverdisconnected']();
+            },
+            connect: async function() {
+              await BluetoothLe.connect({
+                deviceId: dev.deviceId,
+                onDisconnect: () => {
+                  this.connected = false;
+                  if (listeners['gattserverdisconnected']) listeners['gattserverdisconnected']();
+                }
+              });
+              this.connected = true;
+              await new Promise(r => setTimeout(r, 400));
+              try { await BluetoothLe.requestMtu({ deviceId: dev.deviceId, mtu: 247 }); } catch (e) {}
+              if (typeof msg === 'function') msg('CAP OK');
+
+              return {
+                getPrimaryService: async (serviceUuid) => ({
+                  getCharacteristic: async (charUuid) => {
+                    const charListeners = [];
+                    const sendChunks = async (u8, withResp) => {
+                      for (let i = 0; i < u8.length; i += 20) {
+                        const val = toHex(u8.slice(i, i + 20));
+                        try {
+                          if (withResp) await BluetoothLe.write({ deviceId: dev.deviceId, service: serviceUuid, characteristic: charUuid, value: val });
+                          else await BluetoothLe.writeWithoutResponse({ deviceId: dev.deviceId, service: serviceUuid, characteristic: charUuid, value: val });
+                        } catch (e1) {
+                          try {
+                            if (withResp) await BluetoothLe.writeWithoutResponse({ deviceId: dev.deviceId, service: serviceUuid, characteristic: charUuid, value: val });
+                            else await BluetoothLe.write({ deviceId: dev.deviceId, service: serviceUuid, characteristic: charUuid, value: val });
+                          } catch (e2) { if (typeof msg === 'function') msg('ERR TX'); }
+                        }
+                      }
+                    };
+                    return {
+                      writeValueWithoutResponse: u8 => sendChunks(u8, false),
+                      writeValueWithResponse: u8 => sendChunks(u8, true),
+                      writeValue: u8 => sendChunks(u8, true),
+                      startNotifications: async () => {
+                        await BluetoothLe.startNotifications(
+                          { deviceId: dev.deviceId, service: serviceUuid, characteristic: charUuid },
+                          res => {
+                            if (!res || res.value == null) return;
+                            let bytes;
+                            if (typeof res.value === 'string') {
+                              const clean = res.value.replace(/[^0-9a-fA-F]/g, '');
+                              if (clean.length >= 2) bytes = new Uint8Array(clean.match(/.{1,2}/g).map(h => parseInt(h, 16)));
+                            } else if (res.value instanceof DataView) {
+                              bytes = new Uint8Array(res.value.buffer, res.value.byteOffset, res.value.byteLength);
+                            } else if (Array.isArray(res.value)) {
+                              bytes = new Uint8Array(res.value);
+                            } else if (res.value.buffer) {
+                              bytes = new Uint8Array(res.value.buffer);
+                            }
+                            if (bytes && bytes.length > 0) {
+                              const dv = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+                              charListeners.forEach(fn => fn({ target: { value: dv } }));
+                            }
+                          }
+                        );
+                      },
+                      addEventListener: (ev, cb) => { if (ev === 'characteristicvaluechanged') charListeners.push(cb); }
+                    };
+                  }
+                })
+              };
+            }
+          }
+        };
+      }
+    }
+  });
+})();
 </script>
 </body>
 </html>
